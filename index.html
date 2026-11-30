@@ -1,0 +1,3537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAS Ganjil Prakarya 2026/2027 - SMK Waliwa Laimu</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & VARIABEL WARNA (NAVY, PUTIH, TURQUOISE, EMAS)
+       ========================================================================== */
+    :root {
+      --navy-900: #0a192f;
+      --navy-800: #112240;
+      --navy-700: #1d3557;
+      --navy-600: #27496d;
+      --turquoise-600: #0d9488;
+      --turquoise-500: #14b8a6;
+      --turquoise-100: #ccfbf1;
+      --gold-600: #d97706;
+      --gold-500: #f59e0b;
+      --gold-100: #fef3c7;
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --shadow-sm: 0 1px 3px rgba(10, 25, 47, 0.08);
+      --shadow-md: 0 4px 12px rgba(10, 25, 47, 0.1);
+      --shadow-lg: 0 10px 25px rgba(10, 25, 47, 0.14);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. HEADER & NAVIGASI UTAMA
+       ========================================================================== */
+    header.topbar {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--gold-500);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 56px;
+      background: transparent;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: var(--turquoise-100);
+    }
+
+    nav.main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.52rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: rgba(20, 184, 166, 0.25);
+      color: #ffffff;
+      border-color: var(--turquoise-500);
+    }
+
+    .nav-btn.active {
+      background: var(--gold-500);
+      color: var(--navy-900);
+      border-color: var(--gold-500);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+    }
+
+    .nav-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       3. CONTAINER & KARTU UI
+       ========================================================================== */
+    main.container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       4. TOMBOL, FORM, BADGE & TABEL
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-700);
+    }
+
+    .btn-turquoise {
+      background: var(--turquoise-600);
+      color: #ffffff;
+    }
+    .btn-turquoise:hover:not(:disabled) {
+      background: var(--turquoise-500);
+    }
+
+    .btn-gold {
+      background: var(--gold-500);
+      color: var(--navy-900);
+    }
+    .btn-gold:hover:not(:disabled) {
+      background: var(--gold-600);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy-800);
+      border: 1px solid var(--border-color);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: var(--navy-700);
+    }
+
+    .btn-sm {
+      padding: 0.38rem 0.72rem;
+      font-size: 0.8rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy-800);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--turquoise-600);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-navy { background: #e0e7ff; color: var(--navy-800); }
+    .badge-turquoise { background: var(--turquoise-100); color: #0f766e; }
+    .badge-gold { background: var(--gold-100); color: #b45309; }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 0.72rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background: var(--navy-800);
+      color: #ffffff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    /* ==========================================================================
+       5. HERO BERANDA & KARTU STATISTIK
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 65%, var(--turquoise-600) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid var(--gold-500);
+      color: var(--gold-100);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-meta-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.88rem;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.2);
+    }
+    .hero-meta-row:last-child { border-bottom: none; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--navy-800);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card.turquoise { border-left-color: var(--turquoise-600); }
+    .stat-card.gold { border-left-color: var(--gold-500); }
+    .stat-card.danger { border-left-color: var(--danger); }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin: 0.25rem 0;
+    }
+
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. RUANG UJIAN AKTIF (CBT INTERFACE)
+       ========================================================================== */
+    .exam-topbar {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.9rem 1.25rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      border-left: 5px solid var(--gold-500);
+    }
+
+    .timer-box {
+      background: var(--gold-500);
+      color: var(--navy-900);
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .timer-box.warning {
+      background: var(--danger);
+      color: #ffffff;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .question-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .question-text {
+      font-size: 1.03rem;
+      color: var(--text-main);
+      margin: 1rem 0 1.35rem;
+      white-space: pre-line;
+    }
+
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.85rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      background: #ffffff;
+    }
+
+    .option-item:hover {
+      border-color: var(--turquoise-500);
+      background: #f0fdfa;
+    }
+
+    .option-item.selected {
+      border-color: var(--navy-800);
+      background: #eff6ff;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--navy-900);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+
+    .nav-grid-numbers {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin: 0.85rem 0;
+    }
+
+    .q-num-btn {
+      padding: 0.5rem 0.2rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .q-num-btn.answered {
+      background: var(--turquoise-600);
+      color: #ffffff;
+      border-color: var(--turquoise-600);
+    }
+
+    .q-num-btn.current {
+      outline: 3px solid var(--gold-500);
+      font-weight: 900;
+    }
+
+    /* ==========================================================================
+       7. SUB-TAB ADMIN & GURU
+       ========================================================================== */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.65rem;
+    }
+
+    .sub-tab-btn {
+      padding: 0.48rem 0.9rem;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--navy-800);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    /* ==========================================================================
+       8. SERTIFIKAT & PRINT STYLES
+       ========================================================================== */
+    .certificate-frame {
+      background: #ffffff;
+      border: 10px double var(--navy-800);
+      outline: 3px solid var(--gold-500);
+      outline-offset: -16px;
+      padding: 2.5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cert-header-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: 2px;
+      margin-top: 0.5rem;
+    }
+
+    .cert-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy-800);
+      border-bottom: 2px solid var(--gold-500);
+      display: inline-block;
+      padding: 0.25rem 2rem;
+      margin: 0.75rem 0;
+    }
+
+    /* ==========================================================================
+       9. CUSTOM MODAL DIALOG (PENGGANTI ALERT / CONFIRM)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border-top: 5px solid var(--navy-800);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-box.danger { border-top-color: var(--danger); }
+    .modal-box.gold { border-top-color: var(--gold-500); }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 0.6rem;
+    }
+
+    .modal-body {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      white-space: pre-line;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* Layar Kunci Keamanan Anti-Curang (Lock Screen) */
+    .lockscreen-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1.25rem;
+      color: #ffffff;
+    }
+
+    .lockscreen-overlay.active {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .lockscreen-card {
+      background: #112240;
+      border: 2px solid var(--danger);
+      border-top: 8px solid var(--danger);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .lockscreen-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.2);
+      border: 2px solid var(--danger);
+      color: #fca5a5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      animation: pulse 1s infinite;
+    }
+
+    /* Alert Box Inline */
+    .alert-info {
+      background: #eff6ff;
+      border-left: 4px solid var(--navy-700);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--navy-900);
+      margin-bottom: 1rem;
+    }
+
+    .alert-warning {
+      background: var(--gold-100);
+      border-left: 4px solid var(--gold-600);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #78350f;
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      background: var(--navy-900);
+      color: #94a3b8;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE & MEDIA PRINT
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .exam-layout { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      header.topbar, nav.main-nav, footer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      main.container {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+      }
+      .certificate-frame {
+        box-shadow: none;
+        margin: 0 auto;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOPBAR & NAVIGASI UTAMA
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-label="Logo SMK Waliwa Laimu">
+          <!-- Logo Resmi SMK Waliwa Laimu (SVG Vektor Lokal 100% Offline) -->
+          <svg width="50" height="54" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldBlueHdr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#1d9bf0"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+              <linearGradient id="goldBandHdr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="55%" stop-color="#facc15"/>
+                <stop offset="100%" stop-color="#eab308"/>
+              </linearGradient>
+              <linearGradient id="waveCyanHdr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#67e8f9"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <!-- Bentuk Perisai Utama -->
+            <path d="M 55 48 C 75 24, 145 24, 165 48 L 165 110 C 165 130, 182 145, 182 172 C 182 204, 142 220, 110 232 C 78 220, 38 204, 38 172 C 38 145, 55 130, 55 110 Z" fill="url(#shieldBlueHdr)" stroke="#0369a1" stroke-width="3"/>
+            <!-- Pita Atas Kuning -->
+            <rect x="24" y="54" width="172" height="32" rx="10" fill="url(#goldBandHdr)" stroke="#ca8a04" stroke-width="2.5"/>
+            <text x="110" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11.2" fill="#0f172a" letter-spacing="0.2">SEKOLAH MENENGAH KEJURUAN</text>
+            <!-- Ikon Kerang / Keong Laut Kuning-Cokelat -->
+            <g transform="translate(110, 126)">
+              <path d="M 0 -36 C 14 -32, 22 -16, 18 2 C 14 16, 4 28, -2 34 C -8 24, -14 10, -14 -6 C -14 -22, -6 -32, 0 -36 Z" fill="#facc15" stroke="#422006" stroke-width="2.2"/>
+              <path d="M -12 -14 C -8 -24, -2 -30, 2 -34 L 2 -16 C -3 -15, -8 -14, -12 -14 Z" fill="#451a03"/>
+              <path d="M -13 -6 L 14 -16 M -13 4 L 17 -6 M -10 14 L 13 5 M -6 23 L 8 17" stroke="#451a03" stroke-width="2.3" stroke-linecap="round"/>
+            </g>
+            <!-- Gelombang Laut -->
+            <path d="M 28 164 Q 48 154, 68 164 T 110 164 T 152 164 T 192 164 L 188 171 Q 152 174, 110 171 T 32 171 Z" fill="url(#waveCyanHdr)" stroke="#0284c7" stroke-width="2"/>
+            <!-- Pita Bawah Kuning -->
+            <rect x="44" y="176" width="132" height="28" rx="9" fill="url(#goldBandHdr)" stroke="#ca8a04" stroke-width="2.5"/>
+            <text x="110" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13.5" fill="#0f172a" letter-spacing="0.3">SMK WALIWA LAIMU</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="hdr-school-name">SMK WALIWA LAIMU</h1>
+          <p id="hdr-app-subtitle">SAS Ganjil 2026/2027 • Prakarya (NKPI &amp; ABPAL)</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-btn active" data-view="beranda" onclick="navigateTo('beranda')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Beranda
+        </button>
+        <button class="nav-btn" data-view="mulai-ujian" onclick="navigateTo('mulai-ujian')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Mulai Ujian
+        </button>
+        <button class="nav-btn" data-view="dashboard-guru" onclick="navigateTo('dashboard-guru')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard Guru
+        </button>
+        <button class="nav-btn" data-view="hasil-peserta" onclick="navigateTo('hasil-peserta')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Hasil Peserta
+        </button>
+        <button class="nav-btn" data-view="sertifikat" onclick="navigateTo('sertifikat')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          Sertifikat
+        </button>
+        <button class="nav-btn" data-view="admin" onclick="navigateTo('admin')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Admin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         1. VIEW: BERANDA
+         ====================================================================== -->
+    <section id="view-beranda" class="view-section active">
+      <div class="hero-banner">
+        <div class="hero-grid">
+          <div>
+            <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:0.85rem;">
+              <div style="background:rgba(255,255,255,0.95); padding:0.35rem 0.45rem; border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,0.25); flex-shrink:0;">
+                <svg width="62" height="68" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M 55 48 C 75 24, 145 24, 165 48 L 165 110 C 165 130, 182 145, 182 172 C 182 204, 142 220, 110 232 C 78 220, 38 204, 38 172 C 38 145, 55 130, 55 110 Z" fill="#1d9bf0" stroke="#0369a1" stroke-width="3"/>
+                  <rect x="24" y="54" width="172" height="32" rx="10" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                  <text x="110" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11.2" fill="#0f172a">SEKOLAH MENENGAH KEJURUAN</text>
+                  <g transform="translate(110, 126)">
+                    <path d="M 0 -36 C 14 -32, 22 -16, 18 2 C 14 16, 4 28, -2 34 C -8 24, -14 10, -14 -6 C -14 -22, -6 -32, 0 -36 Z" fill="#facc15" stroke="#422006" stroke-width="2.2"/>
+                    <path d="M -12 -14 C -8 -24, -2 -30, 2 -34 L 2 -16 C -3 -15, -8 -14, -12 -14 Z" fill="#451a03"/>
+                    <path d="M -13 -6 L 14 -16 M -13 4 L 17 -6 M -10 14 L 13 5 M -6 23 L 8 17" stroke="#451a03" stroke-width="2.3" stroke-linecap="round"/>
+                  </g>
+                  <path d="M 28 164 Q 48 154, 68 164 T 110 164 T 152 164 T 192 164 L 188 171 Q 152 174, 110 171 T 32 171 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                  <rect x="44" y="176" width="132" height="28" rx="9" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+                  <text x="110" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13.5" fill="#0f172a">SMK WALIWA LAIMU</text>
+                </svg>
+              </div>
+              <span class="hero-tag" id="hero-tag-year" style="margin-bottom:0;">SUMATIF AKHIR SEMESTER (SAS) • TP 2026/2027</span>
+            </div>
+            <h2 id="hero-title">Sistem Evaluasi Digital Mata Pelajaran Prakarya</h2>
+            <p style="color:#e2e8f0; margin-bottom:1.25rem; font-size:0.95rem;">
+              Platform ujian berbasis kompetensi Kurikulum Merdeka untuk peserta didik Kelas X Fase E Program Keahlian <strong>Nautika Kapal Penangkap Ikan (NKPI)</strong> dan <strong>Agrobisnis Budidaya Payau dan Air Laut (ABPAL)</strong>.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <button class="btn btn-gold" onclick="navigateTo('mulai-ujian')">
+                Mulai Ujian Sekarang &rarr;
+              </button>
+              <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" onclick="navigateTo('admin')">
+                Login Guru / Admin
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-meta-box">
+            <div class="hero-meta-row"><span>Satuan Pendidikan</span><strong id="meta-school">SMK Waliwa Laimu</strong></div>
+            <div class="hero-meta-row"><span>Guru Pengampu</span><strong id="meta-teacher">Dewi Jihan Ode, SE, Gr</strong></div>
+            <div class="hero-meta-row"><span>Mata Pelajaran</span><strong id="meta-subject">Prakarya (Kewirausahaan Bahari)</strong></div>
+            <div class="hero-meta-row"><span>Kelas / Fase</span><strong id="meta-class">Kelas X / Fase E</strong></div>
+            <div class="hero-meta-row"><span>Kompetensi Keahlian</span><strong id="meta-majors">NKPI &amp; ABPAL</strong></div>
+            <div class="hero-meta-row"><span>Tanggal Pelaksanaan</span><strong id="meta-exam-date">01 Desember 2026</strong></div>
+            <div class="hero-meta-row"><span>Jumlah Soal &amp; Durasi</span><strong id="meta-exam-spec">35 Soal (30 PG + 5 Essay) • 120 Menit</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Petunjuk Pelaksanaan Ujian</h3>
+          </div>
+          <ol style="padding-left:1.25rem; font-size:0.9rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.5rem;">
+            <li>Pastikan perangkat laptop/HP dalam kondisi baterai cukup. Aplikasi ini berjalan <strong>100% Offline</strong> di browser tanpa memerlukan kuota internet.</li>
+            <li>Pilih menu <strong>Mulai Ujian</strong>, isi Nama Lengkap, Nomor Peserta Ujian, Kelas, dan Jurusan (NKPI atau ABPAL) dengan benar.</li>
+            <li>Ujian terdiri dari <strong>30 soal Pilihan Ganda</strong> (bobot 60%) dan <strong>5 soal Essay</strong> (bobot 40%).</li>
+            <li>Setiap jawaban tersimpan otomatis di penyimpanan lokal perangkat. Jika browser tidak sengaja tertutup/dimuat ulang, sesi ujian Anda dapat dilanjutkan.</li>
+            <li>Dilarang berpindah tab atau meninggalkan jendela ujian selama waktu berjalan karena sistem akan mencatat pelanggaran.</li>
+            <li>Setiap Nomor Peserta hanya dapat mengirimkan jawaban ujian <strong>satu kali</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">4 Tujuan Pembelajaran (Kurikulum Merdeka)</h3>
+          </div>
+          <ul style="padding-left:1.2rem; font-size:0.88rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.55rem;">
+            <li><span class="badge badge-navy">TP 1</span> Menganalisis <em>mindset</em> wirausaha dengan mengubah pola pikir dari pencari kerja menjadi pencipta lapangan kerja pada jurusan NKPI dan ABPAL.</li>
+            <li><span class="badge badge-turquoise">TP 2</span> Mengkalkulasi konsep dasar kewirausahaan melalui simulasi rancangan ide bisnis bahari yang tahan risiko.</li>
+            <li><span class="badge badge-gold">TP 3</span> Mengidentifikasi dan mengkalkulasi karakteristik wirausaha dalam mengambil risiko terukur.</li>
+            <li><span class="badge badge-success">TP 4</span> Mengkalkulasi sikap dan perilaku wirausaha melalui simulasi <em>pitching business idea</em> wirausaha kelautan/perikanan.</li>
+          </ul>
+          <div class="alert-info" style="margin-top:1rem; margin-bottom:0;">
+            <strong>Catatan Teknis Keamanan Lokal:</strong> Karena aplikasi berjalan secara offline di browser lokal (<code>localStorage</code>), pembatasan akses admin dan kunci jawaban merupakan proteksi antarmuka lokal. Guru disarankan melakukan ekspor backup data setelah sesi ujian selesai.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. VIEW: MULAI UJIAN (REGISTRASI PESERTA)
+         ====================================================================== -->
+    <section id="view-mulai-ujian" class="view-section">
+      <div class="card" style="max-width:680px; margin:0 auto;">
+        <div class="card-header">
+          <h3 class="card-title">Identitas Peserta Sumatif Akhir Semester</h3>
+          <span class="badge badge-gold" id="reg-duration-badge">Durasi: 120 Menit</span>
+        </div>
+
+        <div id="resume-banner" class="alert-warning" style="display:none;">
+          <strong>Sesi Ujian Aktif Ditemukan!</strong> Anda memiliki ujian yang sedang berlangsung. Klik tombol di bawah untuk melanjutkan pengerjaan.
+          <div style="margin-top:0.6rem;">
+            <button class="btn btn-primary btn-sm" onclick="resumeActiveExam()">Lanjutkan Ujian Sekarang</button>
+          </div>
+        </div>
+
+        <form id="form-start-exam" onsubmit="handleStartExam(event)">
+          <div class="form-group">
+            <label for="inp-nama">Nama Lengkap Peserta Didik *</label>
+            <input type="text" id="inp-nama" class="form-control" placeholder="Contoh: Ahmad Fauzan Laimu" required />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inp-nomor">Nomor Peserta Ujian *</label>
+              <input type="text" id="inp-nomor" class="form-control" placeholder="Contoh: 26-10-001" required />
+            </div>
+
+            <div class="form-group">
+              <label for="inp-kelas">Kelas *</label>
+              <select id="inp-kelas" class="form-control" required></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inp-nisn">NIS / NISN *</label>
+            <input type="text" id="inp-nisn" class="form-control" placeholder="Contoh: 26001 / 0091234567" required />
+          </div>
+
+          <div class="alert-warning">
+            <strong>Peringatan Integritas Ujian:</strong>
+            <ul style="padding-left:1.1rem; margin-top:0.3rem; font-size:0.84rem;">
+              <li>Waktu hitung mundur dimulai segera setelah tombol <strong>MULAI UJIAN</strong> ditekan.</li>
+              <li>Nomor peserta yang sudah menyelesaikan ujian tidak dapat mengulang ujian kecuali di-reset oleh Guru/Admin.</li>
+              <li>Tetap berada di halaman ujian hingga selesai.</li>
+            </ul>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+            <button type="button" class="btn btn-outline" onclick="navigateTo('beranda')">Batal</button>
+            <button type="submit" class="btn btn-turquoise">MULAI UJIAN</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. VIEW: RUANG PELAKSANAAN UJIAN (CBT AKTIF)
+         ====================================================================== -->
+    <section id="view-ruang-ujian" class="view-section">
+      <div class="exam-topbar">
+        <div>
+          <div style="font-size:0.78rem; color:var(--turquoise-100);">PESERTA UJIAN AKTIF</div>
+          <strong id="exam-student-info" style="font-size:1rem;">-</strong>
+          <span id="violation-badge" class="badge badge-danger" style="margin-left:0.5rem; display:none;">Peringatan Keluar Tab: 0x</span>
+        </div>
+        <div class="timer-box" id="exam-timer-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="exam-timer-text">120:00</span>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <!-- Area Soal Utama -->
+        <div class="question-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; padding-bottom:0.75rem; border-bottom:1px solid #e2e8f0;">
+            <div>
+              <span class="badge badge-navy" id="q-number-label">Soal No. 1 dari 35</span>
+              <span class="badge badge-turquoise" id="q-type-label">Pilihan Ganda</span>
+            </div>
+            <div>
+              <span class="badge badge-gold" id="q-tp-label">TP 1</span>
+              <span class="badge badge-navy" id="q-level-label">Level 1</span>
+            </div>
+          </div>
+
+          <div class="question-text" id="q-stem-text">Memuat soal...</div>
+
+          <!-- Container Jawaban PG atau Essay -->
+          <div id="q-answer-area"></div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; margin-top:1.75rem; padding-top:1rem; border-top:1px solid #e2e8f0;">
+            <button type="button" class="btn btn-outline" id="btn-prev-q" onclick="prevQuestion()">&larr; Sebelumnya</button>
+            <div style="display:flex; gap:0.6rem;">
+              <button type="button" class="btn btn-primary" id="btn-next-q" onclick="nextQuestion()">Selanjutnya &rarr;</button>
+              <button type="button" class="btn btn-gold" id="btn-finish-exam" onclick="confirmFinishExam()">Selesaikan Ujian</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Navigasi Nomor Soal -->
+        <div class="card" style="padding:1.1rem; margin-bottom:0;">
+          <h4 style="font-size:0.92rem; color:var(--navy-900); margin-bottom:0.4rem;">Navigasi Nomor Soal</h4>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.5rem;">
+            Terjawab: <strong id="answered-count-text" style="color:var(--turquoise-600);">0 / 35</strong>
+          </div>
+          <div class="nav-grid-numbers" id="q-nav-grid"></div>
+          <div style="display:flex; gap:0.75rem; font-size:0.75rem; color:var(--text-muted); margin-top:0.75rem;">
+            <span><span style="display:inline-block;width:10px;height:10px;background:var(--turquoise-600);border-radius:2px;"></span> Dijawab</span>
+            <span><span style="display:inline-block;width:10px;height:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:2px;"></span> Belum</span>
+          </div>
+          <button type="button" class="btn btn-gold" style="width:100%; margin-top:1rem;" onclick="confirmFinishExam()">Kumpulkan Ujian</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. VIEW: DASHBOARD GURU
+         ====================================================================== -->
+    <section id="view-dashboard-guru" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Dashboard Evaluasi Pembelajaran Guru</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted);">Monitoring ketercapaian SAS Ganjil Prakarya • Dewi Jihan Ode, SE, Gr</p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-turquoise btn-sm" onclick="navigateTo('admin')">Kelola &amp; Koreksi Essay di Admin</button>
+          </div>
+        </div>
+
+        <!-- Kartu Statistik -->
+        <div class="stat-grid" id="guru-stat-cards"></div>
+
+        <!-- Grafik SVG Lokal & Rekap Ketuntasan -->
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+          <div class="card" style="margin-bottom:0;">
+            <h4 style="font-size:0.95rem; color:var(--navy-900); margin-bottom:0.75rem;">Distribusi Predikat Nilai Peserta</h4>
+            <div id="chart-predikat-container"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <h4 style="font-size:0.95rem; color:var(--navy-900); margin-bottom:0.75rem;">Rekapitulasi Ketuntasan per Jurusan</h4>
+            <div id="chart-jurusan-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kisi-Kisi Soal & Distribusi TP -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Kisi-Kisi Instrumen SAS Ganjil Prakarya (35 Soal)</h3>
+          <span class="badge badge-navy">Kurikulum Merdeka Fase E</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Bentuk</th>
+                <th>Tujuan Pembelajaran (TP)</th>
+                <th>Level Kognitif</th>
+                <th>Konteks Bahari (NKPI/ABPAL)</th>
+                <th>Indikator Soal</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-kisi-kisi"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. VIEW: HASIL PESERTA
+         ====================================================================== -->
+    <section id="view-hasil-peserta" class="view-section">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Daftar Hasil Ujian Peserta Didik</h3>
+            <p style="font-size:0.83rem; color:var(--text-muted);" id="hasil-visibility-note">Status tampilan kunci/hasil mengikuti pengaturan Guru.</p>
+          </div>
+          <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button class="btn btn-turquoise btn-sm" onclick="exportResultsCSV()">Ekspor CSV / Excel</button>
+            <button class="btn btn-primary btn-sm" onclick="window.print()">Cetak Laporan</button>
+          </div>
+        </div>
+
+        <!-- Filter & Pencarian -->
+        <div class="form-grid no-print" style="margin-bottom:1rem;">
+          <input type="text" id="filter-search" class="form-control" placeholder="Cari nama atau nomor peserta..." oninput="renderResultsTable()" />
+          <select id="filter-jurusan" class="form-control" onchange="renderResultsTable()">
+            <option value="">Semua Jurusan</option>
+            <option value="NKPI">NKPI</option>
+            <option value="ABPAL">ABPAL</option>
+          </select>
+          <select id="filter-status" class="form-control" onchange="renderResultsTable()">
+            <option value="">Semua Status Ketuntasan</option>
+            <option value="Tuntas">Tuntas</option>
+            <option value="Belum Tuntas">Belum Tuntas</option>
+          </select>
+          <select id="filter-sort" class="form-control" onchange="renderResultsTable()">
+            <option value="newest">Urutkan: Terbaru</option>
+            <option value="highest">Nilai Akhir Tertinggi</option>
+            <option value="lowest">Nilai Akhir Terendah</option>
+            <option value="name">Nama (A - Z)</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+              <th>No</th>
+              <th>No. Peserta</th>
+              <th>Nama Peserta</th>
+              <th>Kelas / NIS-NISN</th>
+              <th>Nilai PG (60%)</th>
+              <th>Nilai Essay (40%)</th>
+                <th>Nilai Akhir</th>
+                <th>Predikat</th>
+                <th>Ketuntasan</th>
+                <th class="no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-hasil-peserta"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. VIEW: SERTIFIKAT
+         ====================================================================== -->
+    <section id="view-sertifikat" class="view-section">
+      <div class="card no-print" style="max-width:900px; margin:0 auto 1.25rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <div style="flex:1; min-width:240px;">
+            <label for="select-cert-student" style="font-size:0.84rem; font-weight:700; display:block; margin-bottom:0.3rem;">Pilih Peserta Ujian untuk Mencetak Sertifikat:</label>
+            <select id="select-cert-student" class="form-control" onchange="renderCertificate()"></select>
+          </div>
+          <div style="display:flex; gap:0.5rem; align-self:flex-end;">
+            <button class="btn btn-gold" onclick="window.print()">Cetak / Simpan PDF Sertifikat</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="certificate-render-area"></div>
+    </section>
+
+    <!-- ======================================================================
+         7. VIEW: ADMIN & KOREKSI GURU
+         ====================================================================== -->
+    <section id="view-admin" class="view-section">
+      <!-- Form Login Admin -->
+      <div id="admin-login-box" class="card" style="max-width:440px; margin:1.5rem auto;">
+        <div class="card-header">
+          <h3 class="card-title">Login Administrator &amp; Guru</h3>
+          <span class="badge badge-navy">Akses Terbatas</span>
+        </div>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label for="admin-user">Username Guru / Admin</label>
+            <input type="text" id="admin-user" class="form-control" placeholder="admin" required />
+          </div>
+          <div class="form-group">
+            <label for="admin-pass">Kata Sandi</label>
+            <input type="password" id="admin-pass" class="form-control" placeholder="••••••••" required />
+          </div>
+          <div class="alert-info" style="font-size:0.8rem;">
+            Masukkan kredensial Guru atau Administrator yang terdaftar untuk mengelola sistem ujian.
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Masuk ke Panel Admin</button>
+        </form>
+      </div>
+
+      <!-- Panel Admin Terautentikasi -->
+      <div id="admin-panel-box" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Panel Kontrol Guru &amp; Administrator</h3>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Kelola pengaturan ujian, koreksi essay berbasis rubrik, bank soal, dan pencadangan data lokal.</p>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Keluar Admin</button>
+          </div>
+
+          <div class="sub-tabs">
+            <button class="sub-tab-btn active" data-admintab="tab-koreksi" onclick="switchAdminTab('tab-koreksi')">1. Koreksi Essay &amp; Rubrik</button>
+            <button class="sub-tab-btn" data-admintab="tab-pengaturan" onclick="switchAdminTab('tab-pengaturan')">2. Pengaturan Ujian &amp; KKTP</button>
+            <button class="sub-tab-btn" data-admintab="tab-banksoal" onclick="switchAdminTab('tab-banksoal')">3. Bank Soal &amp; Kunci (35)</button>
+            <button class="sub-tab-btn" data-admintab="tab-peserta" onclick="switchAdminTab('tab-peserta')">4. Data Peserta &amp; Reset</button>
+            <button class="sub-tab-btn" data-admintab="tab-backup" onclick="switchAdminTab('tab-backup')">5. Backup &amp; Panduan Offline</button>
+          </div>
+
+          <!-- TAB 1: KOREKSI ESSAY -->
+          <div id="tab-koreksi" class="admin-tab-content">
+            <div class="form-group" style="max-width:420px;">
+              <label for="select-grade-student">Pilih Peserta untuk Dinilai Jawaban Essay-nya:</label>
+              <select id="select-grade-student" class="form-control" onchange="renderEssayGradingForm()"></select>
+            </div>
+            <div id="essay-grading-container"></div>
+          </div>
+
+          <!-- TAB 2: PENGATURAN IDENTITAS, DURASI, BOBOT, KKTP -->
+          <div id="tab-pengaturan" class="admin-tab-content" style="display:none;">
+            <form onsubmit="saveSystemSettings(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Nama Satuan Pendidikan</label>
+                  <input type="text" id="cfg-school" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Nama Guru Mata Pelajaran</label>
+                  <input type="text" id="cfg-teacher" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Mata Pelajaran</label>
+                  <input type="text" id="cfg-subject" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Tahun Pelajaran &amp; Semester</label>
+                  <input type="text" id="cfg-year" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Tanggal Pelaksanaan Ujian</label>
+                  <input type="text" id="cfg-exam-date" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Daftar Kelas (pisahkan dengan koma)</label>
+                  <input type="text" id="cfg-classes" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Daftar Jurusan (pisahkan dengan koma)</label>
+                  <input type="text" id="cfg-majors" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>Durasi Ujian (Menit)</label>
+                  <input type="number" id="cfg-duration" class="form-control" min="10" max="300" required />
+                </div>
+                <div class="form-group">
+                  <label>Batas KKTP (Kriteria Ketercapaian Tujuan Pembelajaran)</label>
+                  <input type="number" id="cfg-kktp" class="form-control" min="0" max="100" required />
+                </div>
+                <div class="form-group">
+                  <label>Bobot Pilihan Ganda (%)</label>
+                  <input type="number" id="cfg-weight-pg" class="form-control" min="0" max="100" required />
+                </div>
+                <div class="form-group">
+                  <label>Bobot Essay (%)</label>
+                  <input type="number" id="cfg-weight-essay" class="form-control" min="0" max="100" required />
+                </div>
+                <div class="form-group">
+                  <label>Acak Urutan Soal &amp; Opsi PG</label>
+                  <select id="cfg-shuffle" class="form-control">
+                    <option value="false">Tidak Diacak (Urut Sesuai Kisi-kisi)</option>
+                    <option value="true">Acak Urutan Soal &amp; Pilihan Jawaban</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Tampilkan Detail Benar/Salah ke Peserta</label>
+                  <select id="cfg-show-review" class="form-control">
+                    <option value="false">Sembunyikan (Hanya Nilai Akhir)</option>
+                    <option value="true">Izinkan Peserta Melihat Review Jawaban</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Ubah Password Admin</label>
+                  <input type="text" id="cfg-admin-pass" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label>PIN/Sandi Buka Kunci Layar Pelanggaran</label>
+                  <input type="text" id="cfg-unlock-pin" class="form-control" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-turquoise">Simpan Semua Pengaturan</button>
+            </form>
+          </div>
+
+          <!-- TAB 3: BANK SOAL -->
+          <div id="tab-banksoal" class="admin-tab-content" style="display:none;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+              <div>
+                <strong>Total Soal Aktif: <span id="bank-total-badge">35</span> Soal</strong>
+                <span style="font-size:0.82rem; color:var(--text-muted); margin-left:0.5rem;">(30 Pilihan Ganda &amp; 5 Essay)</span>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openQuestionModal()">+ Tambah Soal Baru</button>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+              <th>No. Peserta</th>
+              <th>Nama</th>
+              <th>Kelas / NIS-NISN</th>
+              <th>Status</th>
+              <th>Nilai Akhir</th>
+              <th>Aksi</th>
+            </tr>
+                </thead>
+                <tbody id="tbody-bank-soal"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 4: DATA PESERTA & RESET -->
+          <div id="tab-peserta" class="admin-tab-content" style="display:none;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+              <p style="font-size:0.86rem; color:var(--text-muted);">Kelola daftar peserta terdaftar atau reset riwayat ujian peserta tertentu.</p>
+              <button class="btn btn-danger btn-sm" onclick="confirmResetAllData()">Reset Seluruh Data Ujian</button>
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No. Peserta</th>
+                    <th>Nama</th>
+                    <th>Kelas / Jurusan</th>
+                    <th>Status</th>
+                    <th>Nilai Akhir</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-admin-peserta"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 5: BACKUP, RESTORE & PANDUAN OFFLINE -->
+          <div id="tab-backup" class="admin-tab-content" style="display:none;">
+            <div class="form-grid">
+              <div class="card" style="margin-bottom:0;">
+                <h4 style="margin-bottom:0.5rem;">Ekspor &amp; Pemulihan Data (JSON)</h4>
+                <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:1rem;">
+                  Unduh seluruh database lokal (pengaturan, bank soal, dan hasil ujian siswa) ke dalam satu file <code>.json</code> untuk dicadangkan atau dipindahkan ke komputer lain.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+                  <button class="btn btn-turquoise" onclick="exportBackupJSON()">Unduh File Backup (.JSON)</button>
+                  <label class="btn btn-outline" style="cursor:pointer;">
+                    Pulihkan dari File (.JSON)
+                    <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="card" style="margin-bottom:0;">
+                <h4 style="margin-bottom:0.5rem;">Panduan Operasional Offline</h4>
+                <ol style="padding-left:1.1rem; font-size:0.83rem; color:var(--text-muted); display:flex; flex-direction:column; gap:0.4rem;">
+                  <li>Salin file <code>sas_prakarya_waliwa_laimu.html</code> ke setiap laptop/komputer ruang ujian menggunakan Flashdisk atau jaringan LAN lokal.</li>
+                  <li>Buka file langsung menggunakan browser modern (Google Chrome, Microsoft Edge, atau Mozilla Firefox).</li>
+                  <li>Setelah siswa selesai ujian, ekspor hasil ke <strong>CSV/Excel</strong> atau unduh <strong>Backup JSON</strong> dari masing-masing komputer untuk digabungkan oleh Guru.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL DIALOG UNIVERSAL (KONFIRMASI, NOTIFIKASI, EDITOR SOAL)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="universal-modal">
+    <div class="modal-box" id="universal-modal-box">
+      <h4 class="modal-title" id="universal-modal-title">Konfirmasi</h4>
+      <div class="modal-body" id="universal-modal-body"></div>
+      <div class="modal-actions" id="universal-modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT SOAL -->
+  <div class="modal-backdrop" id="question-editor-modal">
+    <div class="modal-box" style="max-width:680px; max-height:90vh; overflow-y:auto;">
+      <h4 class="modal-title" id="qe-modal-title">Edit Soal</h4>
+      <form onsubmit="saveQuestionForm(event)">
+        <input type="hidden" id="qe-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Jenis Soal</label>
+            <select id="qe-type" class="form-control" onchange="toggleQeFields()">
+              <option value="pg">Pilihan Ganda (PG)</option>
+              <option value="essay">Essay / Uraian</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tujuan Pembelajaran (TP)</label>
+            <select id="qe-tp" class="form-control">
+              <option value="TP 1">TP 1 - Mindset Wirausaha Bahari</option>
+              <option value="TP 2">TP 2 - Konsep Dasar &amp; Rancangan Ide Bisnis</option>
+              <option value="TP 3">TP 3 - Karakteristik &amp; Risiko Terukur</option>
+              <option value="TP 4">TP 4 - Sikap, Perilaku &amp; Pitching Bisnis</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Level Kognitif</label>
+            <select id="qe-level" class="form-control">
+              <option value="Level 1 (Pengetahuan/Pemahaman)">Level 1 (Pengetahuan/Pemahaman)</option>
+              <option value="Level 2 (Penerapan/Aplikasi)">Level 2 (Penerapan/Aplikasi)</option>
+              <option value="Level 3 (Penalaran/HOTS)">Level 3 (Penalaran/HOTS)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Konteks Jurusan</label>
+            <input type="text" id="qe-context" class="form-control" placeholder="NKPI / ABPAL" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Teks Pertanyaan / Stimulus Soal</label>
+          <textarea id="qe-question" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div id="qe-pg-fields">
+          <div class="form-grid">
+            <div class="form-group"><label>Pilihan A</label><input type="text" id="qe-opt-0" class="form-control" /></div>
+            <div class="form-group"><label>Pilihan B</label><input type="text" id="qe-opt-1" class="form-control" /></div>
+            <div class="form-group"><label>Pilihan C</label><input type="text" id="qe-opt-2" class="form-control" /></div>
+            <div class="form-group"><label>Pilihan D</label><input type="text" id="qe-opt-3" class="form-control" /></div>
+            <div class="form-group"><label>Pilihan E</label><input type="text" id="qe-opt-4" class="form-control" /></div>
+            <div class="form-group">
+              <label>Kunci Jawaban Benar</label>
+              <select id="qe-answer" class="form-control">
+                <option value="0">A</option>
+                <option value="1">B</option>
+                <option value="2">C</option>
+                <option value="3">D</option>
+                <option value="4">E</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="qe-essay-fields" style="display:none;">
+          <div class="form-group">
+            <label>Skor Maksimal Essay</label>
+            <input type="number" id="qe-maxscore" class="form-control" value="20" min="1" max="100" />
+          </div>
+          <div class="form-group">
+            <label>Pedoman Jawaban &amp; Rubrik Penskoran</label>
+            <textarea id="qe-rubric" class="form-control" rows="4"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeQuestionModal()">Batal</button>
+          <button type="submit" class="btn btn-turquoise">Simpan Soal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LAYAR KUNCI KEAMANAN OTOMATIS SAAT SISWA KELUAR HALAMAN UJIAN -->
+  <div class="lockscreen-overlay" id="exam-lockscreen-overlay">
+    <div class="lockscreen-card">
+      <div class="lockscreen-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <span class="badge badge-danger" style="margin-bottom:0.65rem; font-size:0.8rem;">PERINGATAN INTEGRITAS UJIAN</span>
+      <h3 style="font-size:1.35rem; font-weight:800; color:#ffffff; margin-bottom:0.5rem;">LAYAR UJIAN TERKUNCI OTOMATIS</h3>
+      <p style="font-size:0.9rem; color:#cbd5e1; margin-bottom:1rem; line-height:1.5;">
+        Sistem mendeteksi Anda meninggalkan layar/tab ujian. Aktivitas ini telah dicatat sebagai pelanggaran ke-<strong id="lockscreen-violation-count" style="color:#fca5a5;">1</strong>.
+      </p>
+      <div style="background:rgba(220, 38, 38, 0.16); border:1px solid rgba(248, 113, 113, 0.4); border-radius:8px; padding:0.75rem; font-size:0.83rem; color:#fecaca; margin-bottom:1.25rem;">
+        Panggil Pengawas Ujian atau Guru Mata Pelajaran untuk memasukkan <strong>PIN/Sandi Pengawas</strong> agar dapat melanjutkan ujian dan mematikan alarm.
+      </div>
+      <form onsubmit="handleUnlockExamScreen(event)">
+        <div class="form-group" style="text-align:left;">
+          <label for="inp-unlock-pin" style="color:#e2e8f0;">Masukkan PIN / Sandi Pengawas:</label>
+          <input type="password" id="inp-unlock-pin" class="form-control" placeholder="••••••••" autocomplete="off" required style="text-align:center; font-size:1.1rem; letter-spacing:3px; font-weight:700;" />
+        </div>
+        <div id="unlock-error-msg" style="color:#fca5a5; font-size:0.82rem; font-weight:600; margin-bottom:0.75rem; display:none;">
+          PIN/Sandi salah! Silakan hubungi Pengawas Ujian.
+        </div>
+        <button type="submit" class="btn btn-danger" style="width:100%; padding:0.75rem; font-size:0.95rem;">
+          Buka Kunci Layar Ujian
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026/2027 Sistem Ujian Digital SAS Ganjil — <strong>SMK Waliwa Laimu</strong> • Mata Pelajaran Prakarya (Dewi Jihan Ode, SE, Gr) • Mode Offline Lokal
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT LENGKAP: BANK SOAL 35 BUTIR, ENGINE UJIAN, PENILAIAN, & ADMIN
+       ======================================================================== -->
+  <script>
+    "use strict";
+
+    /* ==========================================================================
+       1. BANK SOAL RESMI (30 PILIHAN GANDA + 5 ESSAY = 35 SOAL)
+       Distribusi Level Kognitif PG: Level 1 = 12 soal, Level 2 = 10 soal, Level 3 = 8 soal
+       Distribusi Level Kognitif Essay: Level 1 = 2 soal, Level 2 = 2 soal, Level 3 = 1 soal
+       Seluruh soal terikat ketat pada 4 Tujuan Pembelajaran & Konteks NKPI/ABPAL
+       ========================================================================== */
+    const DEFAULT_QUESTIONS = [
+      // ==================== PILIHAN GANDA: LEVEL 1 (12 SOAL: NO 1 - 12) ====================
+      {
+        id: "PG01",
+        type: "pg",
+        tp: "TP 1",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI - Mindset Wirausaha",
+        indicator: "Menjelaskan perbedaan mendasar pola pikir pencari kerja dan pencipta lapangan kerja di bidang perikanan tangkap.",
+        question: "Lulusan program keahlian Nautika Kapal Penangkap Ikan (NKPI) di SMK Waliwa Laimu dibekali keterampilan navigasi dan penangkapan ikan. Perbedaan utama antara lulusan yang memiliki mindset pencari kerja (job seeker) dengan pencipta lapangan kerja (job creator) adalah...",
+        options: [
+          "Job seeker fokus menunggu lowongan awak kapal perusahaan besar, sedangkan job creator melihat potensi hasil tangkapan lokal untuk membuka usaha mandiri bersama nelayan",
+          "Job seeker selalu bekerja di darat, sedangkan job creator wajib memiliki kapal penangkap ikan berukuran di atas 100 GT",
+          "Job seeker tidak memerlukan sertifikat keahlian pelaut, sedangkan job creator hanya mengandalkan modal pinjaman bank",
+          "Job seeker bekerja tanpa target pendapatan, sedangkan job creator menghindari seluruh bentuk kerja sama dengan masyarakat pesisir",
+          "Job seeker mengutamakan inovasi produk olahan ikan, sedangkan job creator hanya menjual ikan segar tanpa pengolahan"
+        ],
+        answer: 0
+      },
+      {
+        id: "PG02",
+        type: "pg",
+        tp: "TP 1",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "ABPAL - Peluang Wirausaha Bahari",
+        indicator: "Mengidentifikasi bentuk transformasi pola pikir wirausaha pada budidaya perairan payau dan laut.",
+        question: "Peserta didik jurusan Agrobisnis Budidaya Payau dan Air Laut (ABPAL) mengamati banyaknya lahan tambak terlantar di pesisir pantai. Sikap yang mencerminkan transformasi mindset wirausaha bahari adalah...",
+        options: [
+          "Menunggu pemerintah memperbaiki seluruh tambak sebelum memulai kegiatan budidaya",
+          "Menganggap lahan tambak terlantar sebagai masalah lingkungan yang tidak memiliki nilai ekonomi",
+          "Memandang lahan tambak terlantar sebagai peluang usaha budidaya ikan bandeng atau udang vaname yang dapat menyerap tenaga kerja sekitar",
+          "Memilih merantau ke kota besar untuk bekerja di pabrik karena sektor perikanan dianggap tidak menjanjikan",
+          "Menjual seluruh peralatan praktik budidaya untuk mencari pekerjaan di luar bidang kelautan"
+        ],
+        answer: 2
+      },
+      {
+        id: "PG03",
+        type: "pg",
+        tp: "TP 1",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI & ABPAL - Pola Pikir Wirausaha",
+        indicator: "Menjelaskan konsep nilai tambah (added value) dalam peluang usaha perikanan.",
+        question: "Dalam pengembangan mindset wirausaha kelautan, mengubah ikan tongkol hasil tangkapan nelayan Laimu menjadi abon ikan atau ikan asap kemasan vakum merupakan penerapan prinsip...",
+        options: [
+          "Pengurangan biaya operasional penangkapan ikan",
+          "Penciptaan nilai tambah (added value) untuk memperpanjang daya simpan dan meningkatkan harga jual",
+          "Pembatasan produksi agar ikan tidak cepat habis di laut",
+          "Ketergantungan penuh pada tengkulak ikan segar di pelabuhan",
+          "Pengalihan profesi nelayan menjadi pedagang barang elektronik"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG04",
+        type: "pg",
+        tp: "TP 2",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI - Rancangan Ide Bisnis Bahari",
+        indicator: "Mengidentifikasi komponen biaya tetap (fixed cost) pada usaha penyediaan es batu untuk nelayan.",
+        question: "Dalam merancang ide bisnis jasa penyediaan es balok/es curai bagi kapal nelayan NKPI di pelabuhan pendaratan ikan, yang termasuk ke dalam kategori biaya tetap (fixed cost) adalah...",
+        options: [
+          "Biaya pembelian kantong plastik kemasan es per hari",
+          "Biaya penyusutan mesin pembuat es (ice maker) dan sewa bangunan gudang es bulanan",
+          "Biaya bahan bakar solar genset yang berubah sesuai jumlah produksi es harian",
+          "Upah harian buruh angkut es ke atas perahu nelayan",
+          "Biaya air bersih yang digunakan sesuai volume es yang dipesan"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG05",
+        type: "pg",
+        tp: "TP 2",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "ABPAL - Konsep Dasar Kewirausahaan",
+        indicator: "Menjelaskan fungsi analisis kelayakan usaha sederhana pada budidaya rumput laut.",
+        question: "Tujuan utama melakukan perhitungan Harga Pokok Produksi (HPP) sebelum memulai usaha budidaya rumput laut Eucheuma cottonii adalah...",
+        options: [
+          "Menentukan harga jual minimum agar usaha tidak mengalami kerugian serta merencanakan margin keuntungan",
+          "Menghindari kewajiban membayar retribusi kebersihan pantai",
+          "Memastikan bibit rumput laut tumbuh tanpa perlu perawatan berkala",
+          "Menyamakan harga jual dengan pedagang lain tanpa memperhatikan biaya modal",
+          "Menghitung jumlah pekerja yang harus diberhentikan saat panen"
+        ],
+        answer: 0
+      },
+      {
+        id: "PG06",
+        type: "pg",
+        tp: "TP 2",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI & ABPAL - Rancangan Bisnis Tahan Risiko",
+        indicator: "Mengidentifikasi strategi diversifikasi pada rancangan ide bisnis bahari.",
+        question: "Rancangan bisnis bahari yang tahan risiko (resilient business) perlu menerapkan diversifikasi produk. Contoh diversifikasi pada usaha hasil perikanan adalah...",
+        options: [
+          "Hanya menjual satu jenis ikan segar kepada satu pembeli tetap sepanjang tahun",
+          "Mengolah hasil perikanan menjadi beberapa varian seperti bakso ikan, kerupuk kulit ikan, dan fillet beku",
+          "Menghentikan seluruh kegiatan produksi saat cuaca laut sedang teduh",
+          "Menggunakan seluruh modal usaha untuk membeli satu unit kapal tanpa dana cadangan",
+          "Menurunkan kualitas bahan baku ikan agar harga jual jauh lebih murah"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG07",
+        type: "pg",
+        tp: "TP 3",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI - Karakteristik Wirausaha & Risiko Terukur",
+        indicator: "Menjelaskan makna pengambilan risiko terukur (calculated risk) dalam usaha penangkapan ikan.",
+        question: "Seorang wirausahawan muda alumni NKPI hendak membuka usaha pemasaran ikan segar antar-kecamatan. Makna dari karakteristik 'pengambil risiko terukur' (calculated risk taker) adalah...",
+        options: [
+          "Berani mengirim ikan tanpa boks pendingin demi menghemat biaya transportasi",
+          "Menghitung potensi kerugian akibat kerusakan ikan, menyiapkan rantai dingin (cold chain), dan memastikan kepastian pasar sebelum mengirim barang",
+          "Menolak semua peluang kerja sama karena takut mengalami kegagalan usaha",
+          "Mengambil pinjaman modal sebesar mungkin tanpa menghitung kemampuan cicilan",
+          "Menetapkan harga jual setinggi mungkin tanpa melihat daya beli masyarakat"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG08",
+        type: "pg",
+        tp: "TP 3",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "ABPAL - Karakteristik Wirausaha",
+        indicator: "Mengidentifikasi karakteristik pantang menyerah dan orientasi pada kualitas dalam budidaya air payau.",
+        question: "Pada siklus pertama budidaya ikan kerapu di keramba jaring apung, seorang pembudidaya pemula mengalami penurunan tingkat kelangsungan hidup ikan akibat perubahan salinitas air. Karakteristik wirausaha yang tepat ditunjukkan dengan tindakan...",
+        options: [
+          "Menutup usaha keramba jaring apung dan menyalahkan kondisi cuaca",
+          "Mengevaluasi parameter kualitas air, memperbaiki jadwal pemberian pakan, dan berkonsultasi dengan penyuluh perikanan",
+          "Menjual ikan yang tersisa dengan kondisi sakit kepada konsumen",
+          "Mengabaikan pencatatan kematian ikan pada siklus berikutnya",
+          "Mengganti seluruh pakan ikan dengan limbah rumah tangga yang tidak higienis"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG09",
+        type: "pg",
+        tp: "TP 3",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI & ABPAL - Identifikasi Risiko Usaha",
+        indicator: "Membedakan risiko teknis produksi dan risiko pasar pada bisnis kelautan.",
+        question: "Dalam usaha pengolahan ikan asap dan ikan asin di pesisir Waliwa Laimu, yang termasuk kategori risiko operasional/teknis produksi adalah...",
+        options: [
+          "Munculnya pesaing baru dari luar daerah yang menjual produk serupa",
+          "Perubahan selera konsumen perkotaan terhadap kemasan makanan",
+          "Ketidakstabilan suhu pengasapan dan tingginya kelembapan udara saat musim hujan yang memicu jamur pada ikan",
+          "Kenaikan tarif pajak penghasilan usaha mikro",
+          "Penurunan daya beli masyarakat akibat inflasi nasional"
+        ],
+        answer: 2
+      },
+      {
+        id: "PG10",
+        type: "pg",
+        tp: "TP 4",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI & ABPAL - Pitching Business Idea",
+        indicator: "Menjelaskan tujuan utama kegiatan pitching ide bisnis kelautan/perikanan.",
+        question: "Dalam dunia kewirausahaan kelautan dan perikanan, kegiatan 'pitching business idea' di hadapan calon investor atau mitra koperasi bertujuan untuk...",
+        options: [
+          "Mempresentasikan ide bisnis bahari secara singkat, padat, meyakinkan, dan berbasis data agar mitra tertarik bekerja sama atau mendanai usaha",
+          "Membacakan seluruh laporan keuangan tahunan secara rinci selama lebih dari dua jam",
+          "Menutupi kelemahan dan risiko bisnis agar investor tidak mengajukan pertanyaan",
+          "Membandingkan secara negatif produk nelayan lokal dengan produk impor",
+          "Menghafalkan istilah-istilah ekonomi asing tanpa menjelaskan cara kerja bisnis"
+        ],
+        answer: 0
+      },
+      {
+        id: "PG11",
+        type: "pg",
+        tp: "TP 4",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "ABPAL - Sikap dan Perilaku Wirausaha",
+        indicator: "Mengidentifikasi sikap komunikasi efektif dalam menawarkan produk olahan perikanan.",
+        question: "Ketika melakukan pitching produk 'Nugget Ikan Bandeng Tanpa Duri' karya siswa ABPAL, sikap dan perilaku wirausaha yang mencerminkan integritas dan profesionalisme adalah...",
+        options: [
+          "Menyampaikan komposisi bahan baku, keunggulan gizi, perhitungan modal, dan proyeksi keuntungan secara jujur serta komunikatif",
+          "Melebih-lebihkan kapasitas produksi harian yang belum mampu dipenuhi oleh tim",
+          "Menghindari sesi tanya jawab dengan alasan rahasia perusahaan",
+          "Berbicara dengan nada terburu-buru sambil membelakangi audiens",
+          "Menolak masukan perbaikan kemasan dari juri atau calon mitra"
+        ],
+        answer: 0
+      },
+      {
+        id: "PG12",
+        type: "pg",
+        tp: "TP 4",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI - Komponen Pitch Deck",
+        indicator: "Mengidentifikasi elemen penting dalam penyajian ide bisnis jasa kelautan.",
+        question: "Elemen utama yang wajib disampaikan pada bagian awal (hook/problem statement) saat melakukan pitching ide bisnis jasa penyediaan es dan logistik melaut bagi nelayan NKPI adalah...",
+        options: [
+          "Daftar riwayat hidup lengkap seluruh anggota keluarga pendiri usaha",
+          "Permasalahan nyata di lapangan, seperti tingginya tingkat pembusukan ikan nelayan akibat keterbatasan pasokan es saat melaut",
+          "Warna seragam kerja yang akan digunakan oleh karyawan kantor",
+          "Rencana pembagian keuntungan pribadi pendiri di tahun kesepuluh",
+          "Sejarah perkembangan pelabuhan perikanan di benua Eropa"
+        ],
+        answer: 1
+      },
+
+      // ==================== PILIHAN GANDA: LEVEL 2 (10 SOAL: NO 13 - 22) ====================
+      {
+        id: "PG13",
+        type: "pg",
+        tp: "TP 1",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "NKPI - Aplikasi Mindset Wirausaha",
+        indicator: "Menerapkan solusi berbasis pola pikir pencipta lapangan kerja terhadap masalah pasca-panen nelayan.",
+        question: "Saat musim puncak tangkapan ikan cakalang, harga ikan di tempat pelelangan turun drastis hingga Rp12.000/kg karena melimpahnya pasokan. Jika Anda menerapkan mindset wirausaha sebagai lulusan NKPI, langkah paling tepat yang dapat dilakukan bersama rekan sejawat adalah...",
+        options: [
+          "Berhenti melaut sementara hingga harga ikan kembali naik di pasar tradisional",
+          "Membeli ikan cakalang saat harga rendah, menyimpannya dalam cold storage mini atau mengolahnya menjadi ikan kayu/abon bernilai jual tinggi",
+          "Menjual seluruh alat tangkap untuk beralih menjadi buruh bangunan di kota",
+          "Membuang sebagian hasil tangkapan agar pasokan di pasar berkurang",
+          "Menunggu bantuan subsidi tunai dari pemerintah daerah sebelum bertindak"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG14",
+        type: "pg",
+        tp: "TP 1",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "ABPAL - Aplikasi Peluang Usaha Budidaya",
+        indicator: "Menerapkan peluang usaha terintegrasi pada kompetensi budidaya air payau.",
+        question: "Kelompok siswa kelas X ABPAL memiliki kolam praktik budidaya ikan nila salin dan udang windu. Untuk memperluas peluang usaha dan menciptakan lapangan kerja baru di sekitar sekolah, model integrasi usaha yang paling aplikatif adalah...",
+        options: [
+          "Menyediakan paket wisata edukasi panen ikan, layanan pakan mandiri lokal, dan penjualan benih unggul bersertifikat bagi pembudidaya pemula",
+          "Menutup akses kolam praktik dari masyarakat umum agar tidak ada yang meniru teknik budidaya",
+          "Hanya memanen ikan untuk dikonsumsi sendiri tanpa pencatatan keuangan",
+          "Membeli benih ikan dari luar pulau dengan biaya kirim yang melebihi harga jual panen",
+          "Mengurangi padat tebar ikan hingga 90% agar tidak perlu memberi pakan"
+        ],
+        answer: 0
+      },
+      {
+        id: "PG15",
+        type: "pg",
+        tp: "TP 2",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "NKPI - Kalkulasi Biaya & HPP Usaha Es Nelayan",
+        indicator: "Menghitung Harga Pokok Produksi (HPP) per unit pada usaha penyediaan es curai untuk nelayan.",
+        question: "Sebuah unit usaha siswa NKPI memproduksi 200 kantong es curai per hari untuk kebutuhan kapal nelayan. Biaya tetap harian (penyusutan mesin & sewa tempat) sebesar Rp100.000, sedangkan biaya variabel (air, listrik operasional, dan plastik kemasan) sebesar Rp1.500 per kantong. Berapakah Harga Pokok Produksi (HPP) per kantong es curai tersebut?",
+        options: [
+          "Rp1.500",
+          "Rp1.750",
+          "Rp2.000",
+          "Rp2.250",
+          "Rp2.500"
+        ],
+        answer: 2
+      },
+      {
+        id: "PG16",
+        type: "pg",
+        tp: "TP 2",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "ABPAL - Kalkulasi Titik Impas (BEP) Budidaya Rumput Laut",
+        indicator: "Menghitung Break Even Point (BEP) unit pada usaha olahan rumput laut kering.",
+        question: "Kelompok wirausaha siswa ABPAL memproduksi kerupuk rumput laut dengan biaya tetap sebesar Rp600.000 per bulan. Biaya variabel pembuatan kerupuk adalah Rp7.000 per bungkus, dan harga jual ditetapkan sebesar Rp12.000 per bungkus. Berapa bungkus kerupuk rumput laut yang harus terjual agar mencapai titik impas (BEP unit)?",
+        options: [
+          "50 bungkus",
+          "85 bungkus",
+          "100 bungkus",
+          "120 bungkus",
+          "150 bungkus"
+        ],
+        answer: 3
+      },
+      {
+        id: "PG17",
+        type: "pg",
+        tp: "TP 2",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "NKPI - Rancangan Ide Bisnis Pemasaran Ikan",
+        indicator: "Menerapkan rancangan aliran kas dan keuntungan bersih usaha pemasaran ikan segar.",
+        question: "Rani (siswi kelas X NKPI) menjalankan usaha pemasaran ikan kakap segar dengan sistem pre-order. Dalam satu minggu ia membeli 80 kg ikan dari nelayan seharga Rp35.000/kg. Biaya es, boks styrofoam, dan transportasi sebesar Rp400.000. Jika seluruh ikan terjual habis dengan harga Rp45.000/kg, berapakah laba bersih yang diperoleh Rani?",
+        options: [
+          "Rp300.000",
+          "Rp400.000",
+          "Rp600.000",
+          "Rp800.000",
+          "Rp1.200.000"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG18",
+        type: "pg",
+        tp: "TP 3",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "ABPAL - Kalkulasi Risiko Terukur Budidaya Payau",
+        indicator: "Mengkalkulasi proyeksi hasil panen dengan memperhitungkan tingkat kematian (mortalitas) ikan.",
+        question: "Seorang siswa ABPAL menebar 2.000 ekor benih ikan bandeng di tambak. Berdasarkan data historis, risiko kematian (mortalitas) hingga masa panen diperkirakan sebesar 15%. Saat panen, rata-rata bobot ikan adalah 250 gram per ekor (4 ekor per kg) dengan harga jual Rp24.000/kg. Berapakah estimasi pendapatan kotor yang diperoleh setelah memperhitungkan risiko mortalitas tersebut?",
+        options: [
+          "Rp9.600.000",
+          "Rp10.200.000",
+          "Rp11.400.000",
+          "Rp12.000.000",
+          "Rp13.600.000"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG19",
+        type: "pg",
+        tp: "TP 3",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "NKPI - Mitigasi Risiko Penyusutan Hasil Tangkapan",
+        indicator: "Menerapkan perhitungan mitigasi risiko susut bobot ikan segar.",
+        question: "Dalam pengiriman 100 kg ikan tuna segar tanpa rantai dingin yang memadai, risiko penyusutan bobot dan penurunan mutu mencapai 20% sehingga harga jual turun dari Rp50.000/kg menjadi Rp30.000/kg. Jika wirausahawan mengeluarkan biaya tambahan Rp450.000 untuk es dan insulasi boks agar bobot tetap 100 kg dan harga tetap Rp50.000/kg, berapa selisih keuntungan yang berhasil diselamatkan?",
+        options: [
+          "Rp1.550.000",
+          "Rp2.000.000",
+          "Rp2.150.000",
+          "Rp2.450.000",
+          "Rp2.600.000"
+        ],
+        answer: 2
+      },
+      {
+        id: "PG20",
+        type: "pg",
+        tp: "TP 3",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "ABPAL - Karakteristik Inovatif & Adaptif",
+        indicator: "Menerapkan karakteristik wirausaha dalam mengatasi kenaikan harga pakan pabrikan.",
+        question: "Harga pakan ikan pabrikan mengalami kenaikan sebesar 18% sehingga mengancam margin keuntungan usaha pembesaran ikan nila air payau. Tindakan wirausahawan yang mencerminkan inovasi dan pengendalian risiko biaya adalah...",
+        options: [
+          "Menghentikan pemberian pakan selama dua minggu agar biaya hemat",
+          "Memformulasi pakan alternatif berbasis bahan lokal seperti tepung kepala ikan, dedak, dan fermentasi azolla untuk menekan biaya pakan",
+          "Memanen seluruh ikan yang masih berukuran sangat kecil dan menjualnya rugi",
+          "Menaikkan harga jual ikan secara sepihak hingga dua kali lipat harga pasar",
+          "Menutup tambak dan membiarkan ikan mati kelaparan"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG21",
+        type: "pg",
+        tp: "TP 4",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "NKPI - Penerapan Pitching Ide Bisnis Bahari",
+        indicator: "Menyusun kalimat pembuka pitching yang persuasif dan berbasis data kelautan.",
+        question: "Tim siswa NKPI mendapat waktu 3 menit untuk melakukan pitching ide aplikasi/layanan pemesanan es dan perbekalan melaut bagi kapal nelayan Laimu. Kalimat pembuka yang paling efektif menarik perhatian mitra koperasi adalah...",
+        options: [
+          "'Selamat pagi, kami dari kelas X NKPI ingin membacakan makalah tentang jenis-jenis es batu di dunia.'",
+          "'Tahukah Bapak/Ibu bahwa 25% hasil tangkapan nelayan kita turun harganya karena terlambat mendapat suplai es? Layanan SiapEs Bahari hadir memangkas waktu tunggu es dari 2 jam menjadi 15 menit!'",
+          "'Kami membutuhkan modal Rp50 juta hari ini, meskipun kami belum menghitung berapa banyak nelayan yang akan membeli es kami.'",
+          "'Bisnis es batu sangat mudah dijalankan siapa saja sehingga kami yakin tidak akan pernah ada pesaing di pelabuhan.'",
+          "'Mohon maaf slide presentasi kami belum selesai dibuat, namun kami akan menjelaskannya secara singkat.'"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG22",
+        type: "pg",
+        tp: "TP 4",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "ABPAL - Sikap Menghadapi Keberatan Investor",
+        indicator: "Menerapkan sikap asertif dan berbasis data saat sesi tanya jawab pitching.",
+        question: "Saat pitching ide bisnis 'Sambal Roa dan Abon Cakalang Kemasan Botol', seorang calon mitra bertanya: 'Bagaimana kalian menjamin ketersediaan bahan baku ikan saat musim gelombang tinggi?' Sikap dan jawaban wirausaha yang paling tepat adalah...",
+        options: [
+          "Menjawab dengan nada tersinggung bahwa cuaca laut tidak bisa diprediksi siapa pun",
+          "Mengakui bahwa produksi pasti berhenti total setiap kali terjadi gelombang tinggi",
+          "Menjelaskan secara tenang strategi stok pengaman (buffer stock) ikan asap kering yang tahan simpan 3 bulan serta kemitraan dengan beberapa titik pendaratan ikan",
+          "Mengalihkan pembicaraan ke desain label stiker botol agar juri lupa dengan pertanyaannya",
+          "Berjanji akan mengimpor ikan dari luar negeri tanpa menghitung biaya logistik"
+        ],
+        answer: 2
+      },
+
+      // ==================== PILIHAN GANDA: LEVEL 3 / HOTS (8 SOAL: NO 23 - 30) ====================
+      {
+        id: "PG23",
+        type: "pg",
+        tp: "TP 1",
+        level: "Level 3 (Penalaran/HOTS)",
+        context: "NKPI & ABPAL - Analisis Ekosistem Wirausaha Bahari",
+        indicator: "Mengevaluasi model kolaborasi lintas jurusan NKPI dan ABPAL untuk menciptakan ekosistem bisnis bahari.",
+        question: "Di wilayah pesisir Waliwa Laimu, nelayan tangkap (kompetensi NKPI) sering kesulitan memperoleh umpan ikan hidup untuk penangkapan tuna, sementara pembudidaya air payau (kompetensi ABPAL) memiliki kolam yang sesuai untuk budidaya ikan bandeng umpan (milkfish bait). Jika dirancang sebuah badan usaha siswa lintas jurusan, analisis dampak strategis yang paling tepat adalah...",
+        options: [
+          "Terjadi persaingan tidak sehat karena siswa NKPI dan ABPAL memperebutkan pangsa pasar konsumen rumah tangga yang sama",
+          "Terbentuk rantai pasok terintegrasi hulu-hilir: siswa ABPAL memproduksi bandeng ukuran umpan secara berkelanjutan dan siswa NKPI memasoknya ke armada penangkap tuna, sehingga menciptakan lapangan kerja baru bagi kedua jurusan",
+          "Usaha akan sulit berkembang karena budidaya ikan bandeng memerlukan waktu panen lebih dari 3 tahun",
+          "Nelayan akan meninggalkan profesi penangkapan tuna dan beralih sepenuhnya menjadi petani rumput laut",
+          "Biaya operasional kapal penangkap ikan meningkat drastis karena umpan hidup lebih mahal daripada umpan buatan impor"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG24",
+        type: "pg",
+        tp: "TP 1",
+        level: "Level 3 (Penalaran/HOTS)",
+        context: "ABPAL - Evaluasi Mindset Wirausaha Berkelanjutan",
+        indicator: "Menganalisis pengambilan keputusan strategis antara keuntungan jangka pendek dan keberlanjutan lingkungan pesisir.",
+        question: "Sebuah kelompok wirausaha muda ABPAL mendapat tawaran kontrak besar untuk memasok kepiting bakau ke restoran luar kota dalam waktu singkat. Namun, stok kepiting ukuran konsumsi di tambak belum mencukupi sehingga muncul usulan untuk menangkap kepiting bertelur dari hutan mangrove sekitar. Evaluasi keputusan yang paling mencerminkan mindset wirausaha bahari berdaya saing jangka panjang adalah...",
+        options: [
+          "Menerima seluruh kontrak dan menangkap kepiting bertelur demi mengejar omzet tertinggi bulan ini",
+          "Menolak keras seluruh bentuk kerja sama dengan restoran karena dianggap merusak alam",
+          "Menegosiasikan kapasitas pasok bertahap sesuai panen tambak sekaligus mengembangkan teknik penggemukan kepiting (crab fattening) tanpa mengambil kepiting bertelur di alam",
+          "Membeli kepiting bertelur dari masyarakat secara diam-diam agar tidak diketahui petugas perikanan",
+          "Mengganti isi pengiriman dengan kepiting ukuran sangat kecil tanpa memberitahu pihak restoran"
+        ],
+        answer: 2
+      },
+      {
+        id: "PG25",
+        type: "pg",
+        tp: "TP 2",
+        level: "Level 3 (Penalaran/HOTS)",
+        context: "NKPI - Analisis Kelayakan & Pemilihan Skenario Bisnis",
+        indicator: "Menganalisis dan membandingkan dua skenario rancangan ide bisnis pengolahan hasil tangkapan ikan.",
+        question: "Tim wirausaha NKPI membandingkan dua rancangan bisnis dengan modal awal sama sebesar Rp6.000.000:\n• Skenario A (Jual Ikan Segar Keliling): Biaya tetap Rp500.000/bulan, biaya variabel Rp25.000/kg, harga jual Rp32.000/kg, potensi terjual 300 kg/bulan, risiko ikan busuk tak terjual 10%.\n• Skenario B (Olahan Bakso Ikan Beku): Biaya tetap Rp1.200.000/bulan, biaya variabel Rp30.000/kg, harga jual Rp48.000/kg, potensi terjual 200 kg/bulan, risiko rusak mendekati 0% karena beku.\nBerdasarkan kalkulasi laba bersih dan ketahanan risiko, kesimpulan analisis yang paling tepat adalah...",
+        options: [
+          "Skenario A lebih unggul karena laba bersihnya mencapai Rp2.100.000/bulan tanpa ada kerugian",
+          "Skenario B lebih unggul dan tahan risiko karena menghasilkan laba bersih Rp2.400.000/bulan dengan masa simpan panjang, sedangkan Skenario A hanya menghasilkan Rp640.000/bulan setelah dipotong kerugian ikan busuk",
+          "Kedua skenario menghasilkan laba bersih yang sama persis yaitu Rp1.600.000/bulan",
+          "Skenario B tidak layak dijalankan karena biaya tetapnya lebih besar Rp700.000 dibandingkan Skenario A",
+          "Skenario A harus dipilih karena harga jual per kilogramnya lebih murah bagi konsumen"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG26",
+        type: "pg",
+        tp: "TP 2",
+        level: "Level 3 (Penalaran/HOTS)",
+        context: "ABPAL - Simulasi Rancangan Bisnis Tahan Risiko",
+        indicator: "Merancang strategi penyesuaian harga dan efisiensi biaya saat terjadi lonjakan biaya produksi.",
+        question: "Pada rancangan bisnis budidaya rumput laut olahan (dodol dan manisan rumput laut) siswa ABPAL, biaya gula dan kemasan naik sehingga biaya variabel meningkat dari Rp8.000 menjadi Rp10.000 per kemasan. Biaya tetap sebesar Rp800.000/bulan dan target penjualan 200 kemasan/bulan. Jika tim ingin mempertahankan laba bersih minimal Rp1.200.000/bulan tanpa menurunkan kualitas produk, berapakah harga jual baru per kemasan yang harus ditetapkan?",
+        options: [
+          "Rp16.000",
+          "Rp18.000",
+          "Rp20.000",
+          "Rp22.000",
+          "Rp24.000"
+        ],
+        answer: 2
+      },
+      {
+        id: "PG27",
+        type: "pg",
+        tp: "TP 3",
+        level: "Level 3 (Penalaran/HOTS)",
+        context: "NKPI - Analisis Keputusan Risiko Terukur",
+        indicator: "Mengevaluasi alternatif keputusan investasi aset berdasarkan analisis probabilitas risiko dan imbal hasil.",
+        question: "Sebuah kelompok usaha siswa NKPI memiliki dana cadangan Rp4.000.000 dan mempertimbangkan dua opsi ekspansi:\n• Opsi 1: Membeli 1 unit chest freezer tambahan untuk menyimpan stok ikan saat harga murah (potensi tambahan laba Rp1.500.000/bulan; risiko kerusakan listrik dapat dimitigasi dengan stabilizer seharga Rp300.000).\n• Opsi 2: Menggunakan seluruh dana untuk membeli ikan segar sekaligus dan mengirimkannya ke luar pulau tanpa asuransi/pendingin memadai (potensi laba Rp3.000.000 sekali kirim, namun peluang gagal kirim akibat cuaca buruk mencapai 45%).\nKeputusan mana yang paling mencerminkan karakteristik pengambil risiko terukur?",
+        options: [
+          "Memilih Opsi 2 karena potensi keuntungan Rp3.000.000 jauh lebih cepat diperoleh dalam satu kali pengiriman",
+          "Memilih Opsi 1 disertai pembelian stabilizer karena memiliki imbal hasil berkelanjutan, aset produktif jangka panjang, serta tingkat risiko yang dapat dikendalikan",
+          "Menyimpan seluruh uang tunai di bawah kasur agar terhindar dari segala bentuk risiko bisnis",
+          "Membagi dana untuk membeli kedua opsi secara bersamaan meskipun dana tidak mencukupi",
+          "Memilih Opsi 2 dengan meminjam tambahan dana berbunga tinggi untuk menutup potensi kerugian"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG28",
+        type: "pg",
+        tp: "TP 3",
+        level: "Level 3 (Penalaran/HOTS)",
+        context: "ABPAL - Analisis Mitigasi Risiko Budidaya Tambak",
+        indicator: "Menganalisis penyebab kegagalan dan merumuskan tindakan korektif terukur pada sistem budidaya.",
+        question: "Data pemantauan tambak udang vaname siswa ABPAL menunjukkan bahwa pada minggu ke-6 terjadi penurunan nafsu makan udang, peningkatan kadar amonia air, dan cuaca hujan lebat berturut-turut yang menurunkan pH air. Jika pengelola tambak tetap memberikan pakan 100% sesuai jadwal normal tanpa pengelolaan air, dampak berantai yang akan terjadi serta solusi terukur yang paling tepat adalah...",
+        options: [
+          "Sisa pakan akan menyuburkan plankton alami; solusi terbaik adalah menambah dosis pakan sebesar 20%",
+          "Sisa pakan yang tidak termakan akan membusuk, memperparah racun amonia, dan memicu kematian massal udang; solusi terukur adalah melakukan puasa pakan sementara (fasting), aplikasi probiotik/kapur dolomit untuk menstabilkan pH, dan pergantian air bertahap",
+          "Penurunan pH air membuat udang tumbuh dua kali lebih cepat; solusi terbaik adalah segera memanen seluruh udang pada minggu ke-6",
+          "Kadar amonia tinggi hanya berdampak pada warna air; solusi terbaik adalah mematikan kincir air agar hemat listrik",
+          "Hujan lebat meningkatkan salinitas air tambak secara ekstrem; solusi terbaik adalah menambahkan garam krosok sebanyak mungkin"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG29",
+        type: "pg",
+        tp: "TP 4",
+        level: "Level 3 (Penalaran/HOTS)",
+        context: "NKPI & ABPAL - Evaluasi Strategi Pitching",
+        indicator: "Mengevaluasi kelemahan presentasi pitching bisnis kelautan dan merumuskan perbaikannya.",
+        question: "Dalam simulasi pitching ide bisnis 'Koperasi Mini Es & Pemasaran Ikan Digital Waliwa Laimu', tim presenter menjelaskan visi misi selama 4 menit, menampilkan foto pantai yang indah, namun tidak mencantumkan proyeksi arus kas, harga pokok produksi, serta mekanisme pembagian hasil dengan nelayan. Akibatnya, panelis ragu memberikan dukungan pendanaan. Evaluasi perbaikan paling krusial untuk tim tersebut adalah...",
+        options: [
+          "Menambah durasi penjelasan visi misi menjadi 7 menit dan memperbanyak animasi pada slide",
+          "Memangkas bagian pengantar yang terlalu panjang dan menyajikan struktur pitch yang seimbang: validasi masalah nelayan, solusi produk, model pendapatan & HPP, serta skema kemitraan yang transparan",
+          "Menghapus seluruh angka keuangan dari slide agar panelis tidak menanyakan detail perhitungan",
+          "Mengganti seluruh anggota tim presenter dengan siswa dari jurusan lain",
+          "Meminta panelis memberikan dana terlebih dahulu sebelum rencana keuangan disusun"
+        ],
+        answer: 1
+      },
+      {
+        id: "PG30",
+        type: "pg",
+        tp: "TP 4",
+        level: "Level 3 (Penalaran/HOTS)",
+        context: "ABPAL - Kalkulasi Penawaran Kemitraan saat Pitching",
+        indicator: "Mengkalkulasi penawaran investasi dan pembagian hasil secara rasional saat simulasi pitching.",
+        question: "Tim siswa ABPAL membutuhkan modal ekspansi sebesar Rp10.000.000 untuk membeli alat pengering (dehydrator) rumput laut dan mesin pengemas vakum. Berdasarkan proyeksi realistis, usaha tersebut menghasilkan laba bersih Rp2.500.000 per bulan. Saat pitching di hadapan koperasi sekolah, skema penawaran kemitraan yang paling adil, menarik, dan menunjukkan perilaku wirausaha yang bertanggung jawab adalah...",
+        options: [
+          "Menawarkan pembagian hasil 5% dari laba bersih per bulan tanpa batas waktu pengembalian pokok modal",
+          "Menawarkan skema bagi hasil 40% dari laba bersih (Rp1.000.000/bulan) sehingga modal pokok koperasi kembali dalam 10 bulan, dilanjutkan bagi hasil 20% selama 1 tahun berikutnya sebagai imbal hasil kemitraan",
+          "Menjanjikan pengembalian seluruh modal Rp10.000.000 beserta keuntungan Rp5.000.000 hanya dalam waktu 2 bulan pertama",
+          "Meminta modal Rp10.000.000 sebagai hibah penuh tanpa kewajiban laporan keuangan berkala",
+          "Menetapkan seluruh laba bersih Rp2.500.000/bulan diberikan kepada koperasi sementara tim siswa bekerja tanpa upah maupun bagian hasil"
+        ],
+        answer: 1
+      },
+
+      // ==================== ESSAY: 5 SOAL (LEVEL 1 = 2, LEVEL 2 = 2, LEVEL 3 = 1) ====================
+      {
+        id: "ES01",
+        type: "essay",
+        tp: "TP 1",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI & ABPAL - Mindset Wirausaha Bahari",
+        indicator: "Menjelaskan pergeseran mindset dari pencari kerja menjadi pencipta lapangan kerja beserta 2 contoh peluang usaha nyata di NKPI dan ABPAL.",
+        question: "Jelaskan mengapa perubahan pola pikir (mindset) dari pencari kerja (job seeker) menjadi pencipta lapangan kerja (job creator) sangat penting bagi lulusan SMK Waliwa Laimu! Berikan masing-masing 1 (satu) contoh peluang usaha bahari yang konkret untuk jurusan NKPI dan jurusan ABPAL!",
+        maxScore: 20,
+        rubric: "PEDOMAN JAWABAN:\n1. Alasan pentingnya perubahan mindset (Skor maks 8): Lulusan SMK kelautan/perikanan memiliki keunggulan kompetensi teknis dan kedekatan dengan sumber daya alam laut lokal. Menjadi job creator mengatasi keterbatasan lowongan kerja formal, meningkatkan nilai tambah hasil laut daerah, dan membuka lapangan kerja bagi masyarakat pesisir.\n2. Contoh peluang usaha NKPI (Skor maks 6): Jasa penyediaan es curai/es balok untuk kapal nelayan, usaha pemasaran ikan segar berbasis rantai dingin (cold chain), atau jasa perawatan alat tangkap/navigasi.\n3. Contoh peluang usaha ABPAL (Skor maks 6): Budidaya ikan air payau (bandeng/nila salin), budidaya rumput laut, atau pengolahan hasil budidaya menjadi abon/bakso/kerupuk ikan.\n\nRUBRIK PENSKORAN:\n- Skor 17-20: Menjelaskan alasan strategis secara mendalam dan memberikan 2 contoh usaha NKPI & ABPAL yang sangat relevan dan kontekstual.\n- Skor 12-16: Menjelaskan alasan dengan cukup baik dan memberikan 2 contoh usaha yang sesuai jurusan.\n- Skor 6-11: Hanya menjelaskan sebagian alasan atau hanya memberikan 1 contoh usaha yang tepat.\n- Skor 1-5: Jawaban sangat singkat/kurang relevan.\n- Skor 0: Tidak menjawab."
+      },
+      {
+        id: "ES02",
+        type: "essay",
+        tp: "TP 3",
+        level: "Level 1 (Pengetahuan/Pemahaman)",
+        context: "NKPI & ABPAL - Karakteristik Wirausaha & Risiko Terukur",
+        indicator: "Mengidentifikasi 3 karakteristik wirausaha dalam mengambil risiko terukur pada bisnis kelautan.",
+        question: "Sebutkan dan jelaskan 3 (tiga) karakteristik utama yang harus dimiliki seorang wirausahawan bahari agar mampu mengambil risiko secara terukur (calculated risk) dalam menjalankan usaha perikanan!",
+        maxScore: 20,
+        rubric: "PEDOMAN JAWABAN:\nTiga karakteristik wirausaha pengambil risiko terukur:\n1. Berorientasi pada perencanaan dan kalkulasi data (Skor 7): Menghitung modal, HPP, proyeksi untung-rugi, serta tingkat penyusutan/mortalitas sebelum memulai usaha.\n2. Inovatif dan adaptif terhadap perubahan alam/pasar (Skor 7): Mampu mencari solusi saat cuaca buruk atau harga bahan baku naik (misal: membuat pakan mandiri atau mengolah ikan menjadi produk beku/kering).\n3. Disiplin, teliti, dan pantang menyerah (Skor 6): Konsisten menjaga standar mutu (rantai dingin/kualitas air tambak) dan mengevaluasi kegagalan sebagai bahan perbaikan.\n\nRUBRIK PENSKORAN:\n- Skor 17-20: Menyebutkan dan menjelaskan 3 karakteristik dengan contoh konteks perikanan/kelautan.\n- Skor 11-16: Menyebutkan dan menjelaskan 2-3 karakteristik namun penjelasan kontekstual masih umum.\n- Skor 5-10: Hanya menyebutkan tanpa penjelasan memadai.\n- Skor 0-4: Tidak relevan / kosong."
+      },
+      {
+        id: "ES03",
+        type: "essay",
+        tp: "TP 2",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "ABPAL / NKPI - Kalkulasi Ide Bisnis Olahan Perikanan",
+        indicator: "Mengkalkulasi biaya tetap, biaya variabel, HPP, BEP unit, dan proyeksi laba bersih usaha abon ikan.",
+        question: "Kelompok wirausaha siswa SMK Waliwa Laimu merancang usaha produksi 'Abon Ikan Cakalang Kemasan 100 gram'. Diketahui rincian biaya per bulan sebagai berikut:\n- Penyusutan peralatan masak & spinner minyak: Rp300.000\n- Sewa dapur produksi & promosi tetap: Rp200.000\n- Biaya bahan baku ikan cakalang, bumbu, minyak, gas, dan kemasan: Rp15.000 per bungkus.\nJika dalam satu bulan diproduksi dan terjual sebanyak 100 bungkus dengan harga jual Rp25.000 per bungkus, hitunglah:\na. Total Biaya Tetap dan Total Biaya Variabel!\nb. Harga Pokok Produksi (HPP) per bungkus!\nc. Titik Impas (BEP dalam unit bungkus)!\nd. Laba bersih yang diperoleh dalam satu bulan!",
+        maxScore: 20,
+        rubric: "PEDOMAN JAWABAN & KUNCI PERHITUNGAN:\na. Total Biaya Tetap (FC) = Rp300.000 + Rp200.000 = Rp500.000. (Skor 3)\n   Total Biaya Variabel (VC) = 100 bungkus x Rp15.000 = Rp1.500.000. (Skor 3)\nb. HPP per bungkus = (Total FC + Total VC) / Jumlah Produksi = (Rp500.000 + Rp1.500.000) / 100 = Rp2.000.000 / 100 = Rp20.000/bungkus. (Skor 5)\nc. BEP Unit = FC / (Harga Jual - VC per unit) = Rp500.000 / (Rp25.000 - Rp15.000) = Rp500.000 / Rp10.000 = 50 bungkus. (Skor 5)\nd. Laba Bersih = Total Pendapatan - Total Biaya = (100 x Rp25.000) - Rp2.000.000 = Rp2.500.000 - Rp2.000.000 = Rp500.000. (Skor 4)\n\nRUBRIK PENSKORAN:\n- Skor 18-20: Keempat poin (a, b, c, d) dihitung dengan langkah sistematis dan hasil benar seluruhnya.\n- Skor 12-17: Tiga poin dihitung benar dengan langkah jelas.\n- Skor 6-11: Hanya dua poin yang benar.\n- Skor 1-5: Mencoba menghitung namun rumus/hasil keliru.\n- Skor 0: Tidak menjawab."
+      },
+      {
+        id: "ES04",
+        type: "essay",
+        tp: "TP 4",
+        level: "Level 2 (Penerapan/Aplikasi)",
+        context: "NKPI & ABPAL - Simulasi Pitching Business Idea",
+        indicator: "Menyusun naskah singkat pitching ide bisnis kelautan yang memuat masalah, solusi, keunggulan produk, dan ajakan kemitraan.",
+        question: "Bayangkan Anda adalah ketua tim wirausaha siswa SMK Waliwa Laimu yang akan melakukan presentasi singkat (pitching) selama 2 menit di hadapan pengurus Koperasi Nelayan dan Kepala Sekolah. Pilihlah SATU ide bisnis bahari (misalnya: Jasa Es Curai Nelayan, Pemasaran Ikan Segar Pre-Order, Budidaya Rumput Laut, atau Olahan Ikan Asap). Tuliskan naskah pitching singkat yang memuat 4 elemen wajib: (1) Masalah nyata di lapangan, (2) Solusi bisnis yang ditawarkan, (3) Keunggulan & proyeksi keuntungan singkat, dan (4) Ajakan kerja sama!",
+        maxScore: 20,
+        rubric: "PEDOMAN JAWABAN:\nNaskah pitching harus persuasif, komunikatif, kontekstual dengan wilayah pesisir Laimu, dan memuat 4 elemen:\n1. Masalah nyata di lapangan (Skor 5): Misal tingginya susut mutu ikan karena kurangnya es atau rendahnya harga jual ikan mentah.\n2. Solusi bisnis yang ditawarkan (Skor 5): Nama usaha dan cara kerja layanan/produk yang menjawab masalah tersebut.\n3. Keunggulan & proyeksi keuntungan singkat (Skor 5): Keunikan produk, target pasar, HPP/harga jual, serta estimasi margin laba.\n4. Ajakan kerja sama / Call to Action (Skor 5): Tawaran kemitraan suplai bahan baku, dukungan modal alat, atau akses pemasaran.\n\nRUBRIK PENSKORAN:\n- Skor 17-20: Bahasa sangat persuasif, alami seperti presentasi nyata, dan mencakup keempat elemen secara lengkap & logis.\n- Skor 12-16: Mencakup 3-4 elemen dengan bahasa cukup jelas.\n- Skor 6-11: Hanya mencakup 2 elemen atau penjelasan terlalu umum.\n- Skor 1-5: Tidak terstruktur sebagai naskah pitching.\n- Skor 0: Tidak menjawab."
+      },
+      {
+        id: "ES05",
+        type: "essay",
+        tp: "TP 3",
+        level: "Level 3 (Penalaran/HOTS)",
+        context: "NKPI & ABPAL - Analisis & Mitigasi Risiko Bisnis Bahari Terintegrasi",
+        indicator: "Menganalisis 3 risiko utama (alam/musim, teknis mutu, dan pasar) serta merancang strategi mitigasi terukur pada usaha pemasaran/pengolahan ikan.",
+        question: "Seorang alumni SMK Waliwa Laimu membuka usaha 'Sentra Pemasaran & Pengolahan Ikan Segar' yang menampung hasil tangkapan nelayan NKPI dan hasil panen tambak ABPAL. Dalam operasionalnya, ia menghadapi tiga tantangan besar: (1) Fluktuasi pasokan akibat musim gelombang tinggi, (2) Risiko pembusukan ikan selama distribusi darat, dan (3) Persaingan harga dengan pedagang tengkulak lama. Analisislah dampak masing-masing risiko terhadap kelangsungan usaha dan rancanglah strategi mitigasi terukur untuk ketiga risiko tersebut!",
+        maxScore: 20,
+        rubric: "PEDOMAN JAWABAN:\n1. Analisis & Mitigasi Risiko 1 - Fluktuasi Pasokan/Musim (Skor maks 7):\n   - Dampak: Kekosongan stok saat gelombang tinggi menyebabkan pelanggan berpindah dan pendapatan terhenti.\n   - Mitigasi terukur: Membangun stok pengaman (buffer stock) produk beku/ikan asap/abon saat musim panen raya serta menjalin kemitraan ganda antara hasil tangkapan laut (NKPI) dan hasil budidaya tambak (ABPAL) yang lebih terkendali.\n2. Analisis & Mitigasi Risiko 2 - Pembusukan/Susut Mutu Distribusi (Skor maks 7):\n   - Dampak: Kerugian finansial akibat penurunan bobot dan harga jual ikan turun drastis.\n   - Mitigasi terukur: Menerapkan sistem rantai dingin (cold chain) menggunakan boks berinsulasi dengan rasio es:ikan minimal 1:1, pengemasan vakum, dan jadwal pengiriman pagi hari.\n3. Analisis & Mitigasi Risiko 3 - Persaingan Harga Tengkulak (Skor maks 6):\n   - Dampak: Perang harga yang menggerus margin laba jika hanya menjual bahan mentah yang sama.\n   - Mitigasi terukur: Diferensiasi produk siap masak (ikan bersih sisik/fillet higienis), transparansi timbangan digital bagi nelayan/pembudidaya, serta sistem langganan (pre-order) langsung ke rumah tangga/katering.\n\nRUBRIK PENSKORAN:\n- Skor 17-20: Menganalisis dampak dan merancang mitigasi yang sangat tajam, terukur, realistis, dan terintegrasi untuk ketiga risiko.\n- Skor 12-16: Menganalisis dampak dan mitigasi untuk ketiga risiko namun beberapa strategi masih bersifat umum.\n- Skor 6-11: Hanya menganalisis 1-2 risiko dengan benar.\n- Skor 1-5: Jawaban tidak menunjukkan analisis risiko maupun mitigasi.\n- Skor 0: Tidak menjawab."
+      }
+    ];
+
+    /* ==========================================================================
+       2. KONFIGURASI DEFAULT & MANAJEMEN STATE LOKAL (LOCALSTORAGE)
+       ========================================================================== */
+    const STORAGE_KEYS = {
+      SETTINGS: "waliwa_sas_settings_v1",
+      QUESTIONS: "waliwa_sas_questions_v1",
+      RESULTS: "waliwa_sas_results_v1",
+      ACTIVE_EXAM: "waliwa_sas_active_exam_v1"
+    };
+
+    const DEFAULT_SETTINGS = {
+      schoolName: "SMK Waliwa Laimu",
+      teacherName: "Dewi Jihan Ode, SE, Gr",
+      subjectName: "Prakarya",
+      academicYear: "2026/2027 • Semester Ganjil",
+      examDate: "01 Desember 2026",
+      classes: ["X NKPI", "X ABPAL"],
+      majors: ["NKPI", "ABPAL"],
+      durationMinutes: 120,
+      kktp: 70,
+      weightPG: 60,
+      weightEssay: 40,
+      shuffleQuestions: false,
+      showReviewToStudent: false,
+      adminUser: "admin",
+      adminPass: "waliwa2027",
+      unlockPin: "2027"
+    };
+
+    let appSettings = { ...DEFAULT_SETTINGS };
+    let appQuestions = [];
+    let appResults = [];
+    let activeExam = null;
+    let examTimerInterval = null;
+    let alarmInterval = null;
+    let audioCtx = null;
+    let isAdminLoggedIn = false;
+
+    /* ==========================================================================
+       3. INISIALISASI APLIKASI & PENYIMPANAN LOKAL
+       ========================================================================== */
+    function initApp() {
+      try {
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (savedSettings) {
+          appSettings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+        } else {
+          saveSettingsToStorage();
+        }
+
+        const savedQuestions = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
+        if (savedQuestions) {
+          appQuestions = JSON.parse(savedQuestions);
+        } else {
+          appQuestions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+          saveQuestionsToStorage();
+        }
+
+        const savedResults = localStorage.getItem(STORAGE_KEYS.RESULTS);
+        if (savedResults) {
+          appResults = JSON.parse(savedResults);
+        }
+
+        const savedActive = localStorage.getItem(STORAGE_KEYS.ACTIVE_EXAM);
+        if (savedActive) {
+          activeExam = JSON.parse(savedActive);
+        }
+      } catch (err) {
+        console.error("Gagal memuat penyimpanan lokal:", err);
+        appQuestions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      }
+
+      applySettingsToUI();
+      populateRegistrationOptions();
+      checkActiveExamState();
+      setupAntiCheatListeners();
+    }
+
+    function saveSettingsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
+    }
+
+    function saveQuestionsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(appQuestions));
+    }
+
+    function saveResultsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(appResults));
+    }
+
+    function saveActiveExamToStorage() {
+      if (activeExam) {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_EXAM, JSON.stringify(activeExam));
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_EXAM);
+      }
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function applySettingsToUI() {
+      const pgCount = appQuestions.filter(q => q.type === "pg").length;
+      const esCount = appQuestions.filter(q => q.type === "essay").length;
+
+      document.getElementById("hdr-school-name").textContent = appSettings.schoolName.toUpperCase();
+      document.getElementById("hdr-app-subtitle").textContent = `SAS ${appSettings.academicYear} • ${appSettings.subjectName} (${appSettings.majors.join(" & ")})`;
+      document.getElementById("hero-tag-year").textContent = `SUMATIF AKHIR SEMESTER (SAS) • ${appSettings.academicYear.toUpperCase()}`;
+      document.getElementById("hero-title").textContent = `Sistem Evaluasi Digital Mata Pelajaran ${appSettings.subjectName}`;
+      document.getElementById("meta-school").textContent = appSettings.schoolName;
+      document.getElementById("meta-teacher").textContent = appSettings.teacherName;
+      document.getElementById("meta-subject").textContent = `${appSettings.subjectName} (Kewirausahaan Bahari)`;
+      document.getElementById("meta-majors").textContent = appSettings.majors.join(" & ");
+      document.getElementById("meta-exam-date").textContent = appSettings.examDate || "01 Desember 2026";
+      document.getElementById("meta-exam-spec").textContent = `${appQuestions.length} Soal (${pgCount} PG + ${esCount} Essay) • ${appSettings.durationMinutes} Menit`;
+      document.getElementById("reg-duration-badge").textContent = `Durasi: ${appSettings.durationMinutes} Menit`;
+    }
+
+    /* ==========================================================================
+       4. NAVIGASI ANTAR HALAMAN (VIEW ROUTER)
+       ========================================================================== */
+    function navigateTo(viewName) {
+      if (activeExam && viewName !== "ruang-ujian") {
+        showModal({
+          title: "Ujian Sedang Berlangsung",
+          body: "Anda sedang dalam sesi ujian aktif. Selesaikan dan kumpulkan ujian terlebih dahulu sebelum berpindah ke menu lain.",
+          type: "gold"
+        });
+        return;
+      }
+
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+
+      const targetSec = document.getElementById(`view-${viewName}`);
+      if (targetSec) targetSec.classList.add("active");
+
+      const targetBtn = document.querySelector(`.nav-btn[data-view="${viewName}"]`);
+      if (targetBtn) targetBtn.classList.add("active");
+
+      if (viewName === "mulai-ujian") {
+        populateRegistrationOptions();
+        checkActiveExamState();
+      } else if (viewName === "dashboard-guru") {
+        renderGuruDashboard();
+      } else if (viewName === "hasil-peserta") {
+        renderResultsTable();
+      } else if (viewName === "sertifikat") {
+        populateCertificateSelector();
+      } else if (viewName === "admin") {
+        renderAdminView();
+      }
+    }
+
+    /* ==========================================================================
+       5. REGISTRASI & PELAKSANAAN UJIAN (CBT ENGINE)
+       ========================================================================== */
+    function populateRegistrationOptions() {
+      const selKelas = document.getElementById("inp-kelas");
+      if (!selKelas) return;
+      selKelas.innerHTML = appSettings.classes.map(k => `<option value="${escapeHTML(k)}">${escapeHTML(k)}</option>`).join("");
+    }
+
+    function checkActiveExamState() {
+      const banner = document.getElementById("resume-banner");
+      if (activeExam && banner) {
+        banner.style.display = "block";
+      } else if (banner) {
+        banner.style.display = "none";
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function handleStartExam(e) {
+      e.preventDefault();
+      const nama = document.getElementById("inp-nama").value.trim();
+      const nomor = document.getElementById("inp-nomor").value.trim();
+      const kelas = document.getElementById("inp-kelas").value;
+      const nisn = document.getElementById("inp-nisn").value.trim();
+
+      if (!nama || !nomor || !nisn) return;
+
+      // Cegah pengiriman ganda untuk nomor peserta yang sudah selesai ujian
+      const alreadyDone = appResults.some(r => r.nomor.toLowerCase() === nomor.toLowerCase());
+      if (alreadyDone) {
+        showModal({
+          title: "Nomor Peserta Sudah Mengerjakan",
+          body: `Nomor peserta <strong>${escapeHTML(nomor)}</strong> tercatat sudah menyelesaikan ujian SAS. Setiap peserta hanya diperbolehkan mengerjakan satu kali.`,
+          type: "danger"
+        });
+        return;
+      }
+
+      // Susun urutan soal (acak jika diaktifkan Admin)
+      let orderedQuestions = JSON.parse(JSON.stringify(appQuestions));
+      if (appSettings.shuffleQuestions) {
+        orderedQuestions = shuffleArray(orderedQuestions).map(q => {
+          if (q.type === "pg" && Array.isArray(q.options)) {
+            const indexedOpts = q.options.map((text, idx) => ({ text, origIdx: idx }));
+            const shuffledOpts = shuffleArray(indexedOpts);
+            return {
+              ...q,
+              shuffledOptions: shuffledOpts
+            };
+          }
+          return q;
+        });
+      }
+
+      const durationSec = (Number(appSettings.durationMinutes) || 120) * 60;
+      activeExam = {
+        student: { nama, nomor, kelas, nisn },
+        questions: orderedQuestions,
+        currentIndex: 0,
+        answers: {},
+        endTime: Date.now() + durationSec * 1000,
+        violations: 0,
+        isLocked: false
+      };
+
+      saveActiveExamToStorage();
+      enterExamRoom();
+    }
+
+    function resumeActiveExam() {
+      if (!activeExam) return;
+      enterExamRoom();
+    }
+
+    function enterExamRoom() {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("view-ruang-ujian").classList.add("active");
+
+      const st = activeExam.student;
+      document.getElementById("exam-student-info").textContent = `${st.nama} • No: ${st.nomor} • ${st.kelas} (NIS/NISN: ${st.nisn})`;
+      updateViolationBadge();
+      renderExamQuestion();
+      startExamTimer();
+
+      if (activeExam.isLocked) {
+        triggerExamLockScreen(false);
+      }
+    }
+
+    function startExamTimer() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      updateTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        if (!activeExam) {
+          clearInterval(examTimerInterval);
+          return;
+        }
+        const remainingMs = activeExam.endTime - Date.now();
+        if (remainingMs <= 0) {
+          clearInterval(examTimerInterval);
+          document.getElementById("exam-timer-text").textContent = "00:00";
+          submitExam(true);
+        } else {
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      if (!activeExam) return;
+      const remainingSec = Math.max(0, Math.floor((activeExam.endTime - Date.now()) / 1000));
+      const mins = Math.floor(remainingSec / 60);
+      const secs = remainingSec % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      const timerText = document.getElementById("exam-timer-text");
+      const timerBox = document.getElementById("exam-timer-box");
+      timerText.textContent = formatted;
+
+      if (remainingSec <= 300) {
+        timerBox.classList.add("warning");
+      } else {
+        timerBox.classList.remove("warning");
+      }
+    }
+
+    function renderExamQuestion() {
+      if (!activeExam) return;
+      const idx = activeExam.currentIndex;
+      const total = activeExam.questions.length;
+      const q = activeExam.questions[idx];
+
+      document.getElementById("q-number-label").textContent = `Soal No. ${idx + 1} dari ${total}`;
+      document.getElementById("q-type-label").textContent = q.type === "pg" ? "Pilihan Ganda" : "Essay / Uraian";
+      document.getElementById("q-tp-label").textContent = q.tp;
+      document.getElementById("q-level-label").textContent = q.level;
+      document.getElementById("q-stem-text").textContent = q.question;
+
+      const area = document.getElementById("q-answer-area");
+      const letters = ["A", "B", "C", "D", "E"];
+
+      if (q.type === "pg") {
+        const opts = q.shuffledOptions
+          ? q.shuffledOptions
+          : q.options.map((text, i) => ({ text, origIdx: i }));
+        const savedChoice = activeExam.answers[q.id];
+
+        area.innerHTML = `<div class="option-list">
+          ${opts.map((opt, i) => {
+            const isSelected = savedChoice === opt.origIdx;
+            return `
+              <div class="option-item ${isSelected ? "selected" : ""}" onclick="selectPgAnswer('${q.id}', ${opt.origIdx})">
+                <div class="option-letter">${letters[i]}</div>
+                <div style="flex:1; padding-top:2px;">${escapeHTML(opt.text)}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>`;
+      } else {
+        const savedText = activeExam.answers[q.id] || "";
+        area.innerHTML = `
+          <div class="form-group">
+            <label for="essay-answer-box">Tuliskan Jawaban Uraian Anda Secara Lengkap dan Sistematis:</label>
+            <textarea id="essay-answer-box" class="form-control" rows="7" placeholder="Ketik jawaban essay Anda di sini..." oninput="saveEssayAnswer('${q.id}', this.value)">${escapeHTML(savedText)}</textarea>
+          </div>
+        `;
+      }
+
+      document.getElementById("btn-prev-q").disabled = idx === 0;
+      document.getElementById("btn-next-q").disabled = idx === total - 1;
+      renderExamNavGrid();
+    }
+
+    function selectPgAnswer(qid, origIdx) {
+      if (!activeExam) return;
+      activeExam.answers[qid] = origIdx;
+      saveActiveExamToStorage();
+      renderExamQuestion();
+    }
+
+    function saveEssayAnswer(qid, val) {
+      if (!activeExam) return;
+      if (val.trim() === "") {
+        delete activeExam.answers[qid];
+      } else {
+        activeExam.answers[qid] = val;
+      }
+      saveActiveExamToStorage();
+      renderExamNavGrid();
+    }
+
+    function renderExamNavGrid() {
+      if (!activeExam) return;
+      const grid = document.getElementById("q-nav-grid");
+      let answeredCount = 0;
+
+      grid.innerHTML = activeExam.questions.map((q, i) => {
+        const ans = activeExam.answers[q.id];
+        const isAnswered = ans !== undefined && ans !== null && String(ans).trim() !== "";
+        if (isAnswered) answeredCount++;
+        const isCurrent = i === activeExam.currentIndex;
+        return `<button type="button" class="q-num-btn ${isAnswered ? "answered" : ""} ${isCurrent ? "current" : ""}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+      }).join("");
+
+      document.getElementById("answered-count-text").textContent = `${answeredCount} / ${activeExam.questions.length}`;
+    }
+
+    function jumpToQuestion(index) {
+      if (!activeExam) return;
+      activeExam.currentIndex = index;
+      saveActiveExamToStorage();
+      renderExamQuestion();
+    }
+
+    function prevQuestion() {
+      if (activeExam && activeExam.currentIndex > 0) {
+        jumpToQuestion(activeExam.currentIndex - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (activeExam && activeExam.currentIndex < activeExam.questions.length - 1) {
+        jumpToQuestion(activeExam.currentIndex + 1);
+      }
+    }
+
+    function confirmFinishExam() {
+      if (!activeExam) return;
+      const total = activeExam.questions.length;
+      const answered = activeExam.questions.filter(q => {
+        const a = activeExam.answers[q.id];
+        return a !== undefined && a !== null && String(a).trim() !== "";
+      }).length;
+      const unanswered = total - answered;
+
+      showModal({
+        title: "Konfirmasi Pengumpulan Ujian",
+        body: `Anda telah menjawab <strong>${answered} dari ${total} soal</strong>.${unanswered > 0 ? `\nMasih terdapat <strong>${unanswered} soal belum dijawab</strong>.` : ""}\n\nApakah Anda yakin ingin mengakhiri ujian dan mengirimkan jawaban sekarang?`,
+        type: "gold",
+        confirmText: "Ya, Kumpulkan Jawaban",
+        cancelText: "Kembali Mengerjakan",
+        onConfirm: () => submitExam(false)
+      });
+    }
+
+    function submitExam(isAutoTimeout) {
+      if (!activeExam) return;
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      stopAlarmSound();
+
+      const student = activeExam.student;
+      const answers = activeExam.answers;
+      const violations = activeExam.violations || 0;
+
+      // Hitung Skor PG Otomatis
+      const pgQuestions = appQuestions.filter(q => q.type === "pg");
+      let pgCorrect = 0;
+      pgQuestions.forEach(q => {
+        if (answers[q.id] === q.answer) pgCorrect++;
+      });
+
+      const nilaiPG = pgQuestions.length > 0 ? Number(((pgCorrect / pgQuestions.length) * 100).toFixed(2)) : 0;
+      const nilaiEssay = 0; // Menunggu penilaian rubrik guru
+      const nilaiAkhir = Number(((nilaiPG * (appSettings.weightPG / 100)) + (nilaiEssay * (appSettings.weightEssay / 100))).toFixed(2));
+
+      const newRecord = {
+        id: "RES_" + Date.now(),
+        nama: student.nama,
+        nomor: student.nomor,
+        kelas: student.kelas,
+        nisn: student.nisn,
+        submittedAt: new Date().toLocaleString("id-ID"),
+        violations,
+        answers,
+        pgCorrect,
+        pgTotal: pgQuestions.length,
+        nilaiPG,
+        essayScores: {},
+        essayGraded: false,
+        nilaiEssay,
+        nilaiAkhir
+      };
+
+      appResults.unshift(newRecord);
+      saveResultsToStorage();
+
+      activeExam = null;
+      saveActiveExamToStorage();
+      document.getElementById("exam-lockscreen-overlay").classList.remove("active");
+
+      showModal({
+        title: isAutoTimeout ? "Waktu Ujian Habis — Jawaban Tersimpan" : "Ujian Berhasil Dikumpulkan",
+        body: `Terima kasih <strong>${escapeHTML(student.nama)}</strong>.\nJawaban Anda telah tersimpan di sistem.\n\n• Skor Pilihan Ganda: <strong>${nilaiPG}</strong> (${pgCorrect}/${pgQuestions.length} benar)\n• Status Essay: <strong>Menunggu Penilaian Rubrik Guru</strong>`,
+        type: "default",
+        onConfirm: () => navigateTo("hasil-peserta")
+      });
+    }
+
+    /* ==========================================================================
+       6. KEAMANAN ANTI-CURANG (LOCK SCREEN PIN & SUARA ALARM LOKAL)
+       ========================================================================== */
+    function setupAntiCheatListeners() {
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && activeExam) {
+          triggerExamLockScreen(true);
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        if (activeExam && !activeExam.isLocked) {
+          triggerExamLockScreen(true);
+        }
+      });
+    }
+
+    function triggerExamLockScreen(incrementCount) {
+      if (!activeExam) return;
+      if (incrementCount && !activeExam.isLocked) {
+        activeExam.violations = (activeExam.violations || 0) + 1;
+      }
+      activeExam.isLocked = true;
+      saveActiveExamToStorage();
+      updateViolationBadge();
+
+      document.getElementById("lockscreen-violation-count").textContent = activeExam.violations;
+      document.getElementById("inp-unlock-pin").value = "";
+      document.getElementById("unlock-error-msg").style.display = "none";
+      document.getElementById("exam-lockscreen-overlay").classList.add("active");
+
+      startAlarmSound();
+    }
+
+    function updateViolationBadge() {
+      if (!activeExam) return;
+      const badge = document.getElementById("violation-badge");
+      if (activeExam.violations > 0) {
+        badge.style.display = "inline-block";
+        badge.textContent = `Peringatan Keluar Tab: ${activeExam.violations}x`;
+      } else {
+        badge.style.display = "none";
+      }
+    }
+
+    function startAlarmSound() {
+      if (alarmInterval) return;
+      const playBeep = () => {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + 0.35);
+
+          gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.38);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.4);
+        } catch (e) {
+          // Abaikan jika browser memblokir autoplay audio sebelum interaksi
+        }
+      };
+
+      playBeep();
+      alarmInterval = setInterval(playBeep, 650);
+    }
+
+    function stopAlarmSound() {
+      if (alarmInterval) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+      }
+    }
+
+    function handleUnlockExamScreen(e) {
+      e.preventDefault();
+      const inputPin = document.getElementById("inp-unlock-pin").value.trim();
+      const validPin = appSettings.unlockPin || "2027";
+
+      if (inputPin === validPin || inputPin === appSettings.adminPass) {
+        stopAlarmSound();
+        if (activeExam) {
+          activeExam.isLocked = false;
+          saveActiveExamToStorage();
+        }
+        document.getElementById("exam-lockscreen-overlay").classList.remove("active");
+      } else {
+        document.getElementById("unlock-error-msg").style.display = "block";
+        startAlarmSound();
+      }
+    }
+
+    /* ==========================================================================
+       7. SISTEM PENILAIAN, PREDIKAT & REKALKULASI
+       ========================================================================== */
+    function getPredikat(score) {
+      if (score >= 90) return { code: "A", label: "A (Sangat Baik)" };
+      if (score >= 80) return { code: "B", label: "B (Baik)" };
+      if (score >= appSettings.kktp) return { code: "C", label: "C (Cukup / Tuntas)" };
+      return { code: "D", label: "D (Perlu Bimbingan)" };
+    }
+
+    function recalculateAllResults() {
+      const pgQuestions = appQuestions.filter(q => q.type === "pg");
+      const essayQuestions = appQuestions.filter(q => q.type === "essay");
+      const totalEssayMax = essayQuestions.reduce((acc, q) => acc + (Number(q.maxScore) || 20), 0);
+
+      appResults = appResults.map(res => {
+        let pgCorrect = 0;
+        pgQuestions.forEach(q => {
+          if (res.answers && res.answers[q.id] === q.answer) pgCorrect++;
+        });
+        const nilaiPG = pgQuestions.length > 0 ? Number(((pgCorrect / pgQuestions.length) * 100).toFixed(2)) : 0;
+
+        let essayObtained = 0;
+        essayQuestions.forEach(q => {
+          essayObtained += Number((res.essayScores && res.essayScores[q.id]) || 0);
+        });
+        const nilaiEssay = totalEssayMax > 0 ? Number(((essayObtained / totalEssayMax) * 100).toFixed(2)) : 0;
+
+        const nilaiAkhir = Number(((nilaiPG * (appSettings.weightPG / 100)) + (nilaiEssay * (appSettings.weightEssay / 100))).toFixed(2));
+
+        return {
+          ...res,
+          pgCorrect,
+          pgTotal: pgQuestions.length,
+          nilaiPG,
+          nilaiEssay,
+          nilaiAkhir
+        };
+      });
+
+      saveResultsToStorage();
+    }
+
+    /* ==========================================================================
+       8. DASHBOARD GURU & KISI-KISI SOAL
+       ========================================================================== */
+    function renderGuruDashboard() {
+      const totalPeserta = appResults.length;
+      const sudahEssay = appResults.filter(r => r.essayGraded).length;
+      const belumEssay = totalPeserta - sudahEssay;
+      const tuntasCount = appResults.filter(r => r.nilaiAkhir >= appSettings.kktp).length;
+      const avgNilai = totalPeserta > 0
+        ? (appResults.reduce((s, r) => s + r.nilaiAkhir, 0) / totalPeserta).toFixed(1)
+        : "0.0";
+
+      const pgCount = appQuestions.filter(q => q.type === "pg").length;
+      const esCount = appQuestions.filter(q => q.type === "essay").length;
+
+      document.getElementById("guru-stat-cards").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Peserta Mengumpulkan</div>
+          <div class="stat-value">${totalPeserta}</div>
+          <div class="stat-sub">Sudah Essay: ${sudahEssay} • Belum: ${belumEssay}</div>
+        </div>
+        <div class="stat-card turquoise">
+          <div class="stat-label">Rata-Rata Nilai Akhir</div>
+          <div class="stat-value">${avgNilai}</div>
+          <div class="stat-sub">KKTP Ditetapkan: ${appSettings.kktp}</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-label">Ketuntasan Belajar</div>
+          <div class="stat-value">${tuntasCount} / ${totalPeserta}</div>
+          <div class="stat-sub">${totalPeserta > 0 ? Math.round((tuntasCount / totalPeserta) * 100) : 0}% Mencapai KKTP</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Komposisi Instrumen</div>
+          <div class="stat-value">${appQuestions.length} Soal</div>
+          <div class="stat-sub">${pgCount} PG (${appSettings.weightPG}%) + ${esCount} Essay (${appSettings.weightEssay}%)</div>
+        </div>
+      `;
+
+      // Grafik Distribusi Predikat
+      const counts = { A: 0, B: 0, C: 0, D: 0 };
+      appResults.forEach(r => {
+        const p = getPredikat(r.nilaiAkhir).code;
+        counts[p]++;
+      });
+      const maxBar = Math.max(1, ...Object.values(counts));
+      const predLabels = [
+        { code: "A", name: "Predikat A (90-100)", color: "#0d9488" },
+        { code: "B", name: "Predikat B (80-89)", color: "#1d3557" },
+        { code: "C", name: `Predikat C (${appSettings.kktp}-79)`, color: "#f59e0b" },
+        { code: "D", name: `Predikat D (<${appSettings.kktp})`, color: "#dc2626" }
+      ];
+
+      document.getElementById("chart-predikat-container").innerHTML = predLabels.map(item => {
+        const val = counts[item.code];
+        const pct = Math.round((val / maxBar) * 100);
+        return `
+          <div style="margin-bottom:0.75rem;">
+            <div style="display:flex; justify-content:space-between; font-size:0.83rem; margin-bottom:0.2rem;">
+              <span>${item.name}</span>
+              <strong>${val} Peserta</strong>
+            </div>
+            <div style="background:#e2e8f0; height:12px; border-radius:999px; overflow:hidden;">
+              <div style="width:${pct}%; background:${item.color}; height:100%; border-radius:999px; transition:width 0.4s;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Grafik Ketuntasan per Kelas
+      const classes = appSettings.classes;
+      document.getElementById("chart-jurusan-container").innerHTML = classes.map(cls => {
+        const group = appResults.filter(r => r.kelas === cls);
+        const pass = group.filter(r => r.nilaiAkhir >= appSettings.kktp).length;
+        const pct = group.length > 0 ? Math.round((pass / group.length) * 100) : 0;
+        return `
+          <div style="margin-bottom:0.85rem;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:0.25rem;">
+              <strong>Kelas ${escapeHTML(cls)}</strong>
+              <span>${pass} Tuntas dari ${group.length} Peserta (${pct}%)</span>
+            </div>
+            <div style="background:#e2e8f0; height:14px; border-radius:999px; overflow:hidden;">
+              <div style="width:${pct}%; background:var(--turquoise-600); height:100%; border-radius:999px;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render Kisi-Kisi 35 Soal
+      document.getElementById("tbody-kisi-kisi").innerHTML = appQuestions.map((q, idx) => `
+        <tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td><span class="badge ${q.type === "pg" ? "badge-navy" : "badge-gold"}">${q.type === "pg" ? "PG" : "Essay"}</span></td>
+          <td><span class="badge badge-turquoise">${escapeHTML(q.tp)}</span></td>
+          <td>${escapeHTML(q.level)}</td>
+          <td>${escapeHTML(q.context)}</td>
+          <td>${escapeHTML(q.indicator || q.question.slice(0, 95) + "...")}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* ==========================================================================
+       9. TABEL HASIL PESERTA, EKSPOR CSV & SERTIFIKAT
+       ========================================================================== */
+    function renderResultsTable() {
+      const search = (document.getElementById("filter-search").value || "").toLowerCase();
+      const filterJur = document.getElementById("filter-jurusan").value;
+      const filterStat = document.getElementById("filter-status").value;
+      const sortBy = document.getElementById("filter-sort").value;
+
+      let filtered = appResults.filter(r => {
+        const matchText = r.nama.toLowerCase().includes(search) || r.nomor.toLowerCase().includes(search) || (r.nisn || "").toLowerCase().includes(search);
+        const matchJur = !filterJur || (r.kelas && r.kelas.toUpperCase().includes(filterJur.toUpperCase()));
+        const isTuntas = r.nilaiAkhir >= appSettings.kktp;
+        const matchStat = !filterStat || (filterStat === "Tuntas" ? isTuntas : !isTuntas);
+        return matchText && matchJur && matchStat;
+      });
+
+      if (sortBy === "highest") filtered.sort((a, b) => b.nilaiAkhir - a.nilaiAkhir);
+      else if (sortBy === "lowest") filtered.sort((a, b) => a.nilaiAkhir - b.nilaiAkhir);
+      else if (sortBy === "name") filtered.sort((a, b) => a.nama.localeCompare(b.nama));
+
+      const tbody = document.getElementById("tbody-hasil-peserta");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-muted); padding:1.5rem;">Belum ada data hasil ujian peserta yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, i) => {
+        const pred = getPredikat(r.nilaiAkhir);
+        const isTuntas = r.nilaiAkhir >= appSettings.kktp;
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${escapeHTML(r.nomor)}</strong></td>
+            <td>${escapeHTML(r.nama)}</td>
+            <td>${escapeHTML(r.kelas)} <br><small style="color:var(--text-muted);">NIS/NISN: ${escapeHTML(r.nisn || "-")}</small></td>
+            <td>${r.nilaiPG} <small style="color:var(--text-muted);">(${r.pgCorrect}/${r.pgTotal})</small></td>
+            <td>${r.nilaiEssay} ${r.essayGraded ? '<span class="badge badge-success">Dinilai</span>' : '<span class="badge badge-gold">Belum</span>'}</td>
+            <td><strong style="font-size:0.98rem; color:var(--navy-900);">${r.nilaiAkhir}</strong></td>
+            <td><span class="badge badge-navy">${pred.label}</span></td>
+            <td><span class="badge ${isTuntas ? "badge-success" : "badge-danger"}">${isTuntas ? "Tuntas" : "Belum Tuntas"}</span></td>
+            <td class="no-print">
+              <button class="btn btn-outline btn-sm" onclick="openStudentCertificate('${r.id}')">Sertifikat</button>
+              ${appSettings.showReviewToStudent || isAdminLoggedIn ? `<button class="btn btn-primary btn-sm" onclick="viewStudentReview('${r.id}')">Detail</button>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openStudentCertificate(id) {
+      navigateTo("sertifikat");
+      const sel = document.getElementById("select-cert-student");
+      if (sel) {
+        sel.value = id;
+        renderCertificate();
+      }
+    }
+
+    function viewStudentReview(id) {
+      const res = appResults.find(r => r.id === id);
+      if (!res) return;
+      const letters = ["A", "B", "C", "D", "E"];
+      const pgQuestions = appQuestions.filter(q => q.type === "pg");
+      const detailLines = pgQuestions.map((q, i) => {
+        const ans = res.answers ? res.answers[q.id] : undefined;
+        const ok = ans === q.answer;
+        return `${i + 1}. ${ok ? "[BENAR]" : "[SALAH]"} Jawaban Anda: ${ans !== undefined ? letters[ans] : "-"} | Kunci: ${letters[q.answer]}`;
+      }).join("\n");
+
+      showModal({
+        title: `Review Jawaban PG — ${res.nama}`,
+        body: detailLines,
+        type: "default"
+      });
+    }
+
+    function exportResultsCSV() {
+      if (appResults.length === 0) {
+        showModal({ title: "Data Kosong", body: "Belum ada data hasil peserta untuk diekspor.", type: "gold" });
+        return;
+      }
+
+      const headers = ["No", "Nomor Peserta", "Nama Lengkap", "Kelas", "NIS/NISN", "Nilai PG", "Nilai Essay", "Nilai Akhir", "Predikat", "Status Ketuntasan", "Waktu Selesai"];
+      const rows = appResults.map((r, i) => {
+        const pred = getPredikat(r.nilaiAkhir).label;
+        const status = r.nilaiAkhir >= appSettings.kktp ? "Tuntas" : "Belum Tuntas";
+        return [
+          i + 1,
+          `"${r.nomor}"`,
+          `"${r.nama}"`,
+          `"${r.kelas}"`,
+          `"${r.nisn || "-"}"`,
+          r.nilaiPG,
+          r.nilaiEssay,
+          r.nilaiAkhir,
+          `"${pred}"`,
+          `"${status}"`,
+          `"${r.submittedAt}"`
+        ].join(",");
+      });
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Hasil_SAS_Prakarya_SMK_Waliwa_Laimu_2026.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function populateCertificateSelector() {
+      const sel = document.getElementById("select-cert-student");
+      const area = document.getElementById("certificate-render-area");
+      if (appResults.length === 0) {
+        sel.innerHTML = `<option value="">-- Belum ada peserta yang menyelesaikan ujian --</option>`;
+        area.innerHTML = `<div class="card" style="max-width:900px; margin:0 auto; text-align:center; color:var(--text-muted);">Belum ada data peserta ujian untuk dicetak sertifikatnya.</div>`;
+        return;
+      }
+      const prev = sel.value;
+      sel.innerHTML = appResults.map(r => `<option value="${r.id}">${escapeHTML(r.nomor)} — ${escapeHTML(r.nama)} (Nilai: ${r.nilaiAkhir})</option>`).join("");
+      if (prev && appResults.some(r => r.id === prev)) sel.value = prev;
+      renderCertificate();
+    }
+
+    function renderCertificate() {
+      const id = document.getElementById("select-cert-student").value;
+      const res = appResults.find(r => r.id === id);
+      const area = document.getElementById("certificate-render-area");
+      if (!res) return;
+
+      const pred = getPredikat(res.nilaiAkhir);
+      const tgl = appSettings.examDate || "01 Desember 2026";
+
+      area.innerHTML = `
+        <div class="certificate-frame">
+          <div style="margin-bottom:0.4rem;">
+            <svg width="74" height="80" viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;">
+              <path d="M 55 48 C 75 24, 145 24, 165 48 L 165 110 C 165 130, 182 145, 182 172 C 182 204, 142 220, 110 232 C 78 220, 38 204, 38 172 C 38 145, 55 130, 55 110 Z" fill="#1d9bf0" stroke="#0369a1" stroke-width="3"/>
+              <rect x="24" y="54" width="172" height="32" rx="10" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+              <text x="110" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="11.2" fill="#0f172a">SEKOLAH MENENGAH KEJURUAN</text>
+              <g transform="translate(110, 126)">
+                <path d="M 0 -36 C 14 -32, 22 -16, 18 2 C 14 16, 4 28, -2 34 C -8 24, -14 10, -14 -6 C -14 -22, -6 -32, 0 -36 Z" fill="#facc15" stroke="#422006" stroke-width="2.2"/>
+                <path d="M -12 -14 C -8 -24, -2 -30, 2 -34 L 2 -16 C -3 -15, -8 -14, -12 -14 Z" fill="#451a03"/>
+                <path d="M -13 -6 L 14 -16 M -13 4 L 17 -6 M -10 14 L 13 5 M -6 23 L 8 17" stroke="#451a03" stroke-width="2.3" stroke-linecap="round"/>
+              </g>
+              <path d="M 28 164 Q 48 154, 68 164 T 110 164 T 152 164 T 192 164 L 188 171 Q 152 174, 110 171 T 32 171 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+              <rect x="44" y="176" width="132" height="28" rx="9" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+              <text x="110" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="13.5" fill="#0f172a">SMK WALIWA LAIMU</text>
+            </svg>
+          </div>
+          <div style="font-size:0.85rem; font-weight:700; color:var(--turquoise-600); letter-spacing:1.5px;">PEMERINTAH PROVINSI • DINAS PENDIDIKAN</div>
+          <div style="font-size:1.25rem; font-weight:800; color:var(--navy-900);">${escapeHTML(appSettings.schoolName.toUpperCase())}</div>
+          <div class="cert-header-title">SERTIFIKAT EVALUASI</div>
+          <div style="font-size:0.9rem; color:var(--text-muted); margin-top:0.25rem;">Nomor: 421.5 / SAS-PKY / ${escapeHTML(res.nomor)} / 2026</div>
+
+          <p style="margin-top:1.5rem; font-size:0.95rem; color:var(--text-main);">Diberikan kepada:</p>
+          <div class="cert-name">${escapeHTML(res.nama)}</div>
+
+          <div style="font-size:0.92rem; color:var(--text-muted); margin-bottom:1.1rem;">
+            Nomor Peserta: <strong>${escapeHTML(res.nomor)}</strong> &nbsp;|&nbsp;
+            NIS / NISN: <strong>${escapeHTML(res.nisn || "-")}</strong> &nbsp;|&nbsp;
+            Kelas: <strong>${escapeHTML(res.kelas)}</strong>
+          </div>
+
+          <p style="max-width:680px; margin:0 auto 1.25rem; font-size:0.95rem; line-height:1.65;">
+            Telah mengikuti dan menyelesaikan <strong>Sumatif Akhir Semester (SAS) ${escapeHTML(appSettings.academicYear)}</strong>
+            pada Mata Pelajaran <strong>${escapeHTML(appSettings.subjectName)} (Fase E)</strong> dengan capaian hasil evaluasi sebagai berikut:
+          </p>
+
+          <div style="display:inline-flex; gap:1.5rem; background:#f8fafc; border:1px solid var(--border-color); border-radius:10px; padding:0.85rem 2rem; margin-bottom:1.5rem;">
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">NILAI AKHIR</div>
+              <div style="font-size:1.55rem; font-weight:800; color:var(--navy-900);">${res.nilaiAkhir}</div>
+            </div>
+            <div style="border-left:1px solid #cbd5e1; padding-left:1.5rem;">
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:700;">PREDIKAT</div>
+              <div style="font-size:1.35rem; font-weight:800; color:var(--turquoise-600);">${pred.label}</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; max-width:660px; margin:1.25rem auto 0; text-align:center; font-size:0.88rem;">
+            <div>
+              <div>Mengetahui,</div>
+              <div>Kepala ${escapeHTML(appSettings.schoolName)}</div>
+              <div style="height:56px;"></div>
+              <div style="font-weight:700; text-decoration:underline;">( ........................................ )</div>
+            </div>
+            <div>
+              <div>Laimu, ${tgl}</div>
+              <div>Guru Mata Pelajaran ${escapeHTML(appSettings.subjectName)},</div>
+              <div style="height:56px;"></div>
+              <div style="font-weight:700; text-decoration:underline;">${escapeHTML(appSettings.teacherName)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       10. ADMIN & KOREKSI ESSAY BERBASIS RUBRIK
+       ========================================================================== */
+    function renderAdminView() {
+      document.getElementById("admin-login-box").style.display = isAdminLoggedIn ? "none" : "block";
+      document.getElementById("admin-panel-box").style.display = isAdminLoggedIn ? "block" : "none";
+
+      if (isAdminLoggedIn) {
+        populateSettingsForm();
+        renderEssayGradingSelector();
+        renderAdminBankSoal();
+        renderAdminPesertaTable();
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById("admin-user").value.trim();
+      const pass = document.getElementById("admin-pass").value.trim();
+
+      if (user === appSettings.adminUser && pass === appSettings.adminPass) {
+        isAdminLoggedIn = true;
+        renderAdminView();
+      } else {
+        showModal({
+          title: "Autentikasi Gagal",
+          body: "Username atau kata sandi Guru/Admin tidak sesuai.",
+          type: "danger"
+        });
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      renderAdminView();
+    }
+
+    function switchAdminTab(tabId) {
+      document.querySelectorAll(".admin-tab-content").forEach(el => el.style.display = "none");
+      document.querySelectorAll(".sub-tab-btn").forEach(btn => btn.classList.remove("active"));
+
+      document.getElementById(tabId).style.display = "block";
+      document.querySelector(`.sub-tab-btn[data-admintab="${tabId}"]`).classList.add("active");
+    }
+
+    // Tab 1: Koreksi Essay Guru
+    function renderEssayGradingSelector() {
+      const sel = document.getElementById("select-grade-student");
+      if (appResults.length === 0) {
+        sel.innerHTML = `<option value="">-- Belum ada peserta ujian --</option>`;
+        document.getElementById("essay-grading-container").innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem;">Belum ada jawaban peserta yang masuk untuk dinilai.</p>`;
+        return;
+      }
+
+      const prev = sel.value;
+      sel.innerHTML = appResults.map(r => `<option value="${r.id}">${escapeHTML(r.nomor)} — ${escapeHTML(r.nama)} (${r.essayGraded ? "Sudah Dinilai" : "Perlu Penilaian Essay"})</option>`).join("");
+      if (prev && appResults.some(r => r.id === prev)) sel.value = prev;
+      renderEssayGradingForm();
+    }
+
+    function renderEssayGradingForm() {
+      const id = document.getElementById("select-grade-student").value;
+      const res = appResults.find(r => r.id === id);
+      const container = document.getElementById("essay-grading-container");
+      if (!res) return;
+
+      const essays = appQuestions.filter(q => q.type === "essay");
+      container.innerHTML = `
+        <form onsubmit="saveEssayGrades(event, '${res.id}')">
+          ${essays.map((eq, i) => {
+            const studentAns = (res.answers && res.answers[eq.id]) || "";
+            const currentScore = (res.essayScores && res.essayScores[eq.id]) || 0;
+            return `
+              <div class="card" style="background:#f8fafc; border-left:4px solid var(--navy-800);">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
+                  <strong>Essay No. ${i + 1} (${eq.tp} • ${eq.level})</strong>
+                  <span class="badge badge-gold">Skor Maksimal: ${eq.maxScore}</span>
+                </div>
+                <p style="font-size:0.9rem; margin-bottom:0.75rem; white-space:pre-line;">${escapeHTML(eq.question)}</p>
+
+                <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:0.75rem; margin-bottom:0.75rem;">
+                  <div style="font-size:0.75rem; font-weight:700; color:var(--navy-700); margin-bottom:0.25rem;">JAWABAN PESERTA DIDIK:</div>
+                  <div style="font-size:0.9rem; white-space:pre-line;">${studentAns ? escapeHTML(studentAns) : "<em style='color:var(--danger);'>(Peserta tidak mengisi jawaban)</em>"}</div>
+                </div>
+
+                <details style="margin-bottom:0.75rem; font-size:0.84rem; background:var(--gold-100); padding:0.65rem 0.85rem; border-radius:8px;">
+                  <summary style="cursor:pointer; font-weight:700; color:#78350f;">Lihat Pedoman Jawaban &amp; Rubrik Penskoran</summary>
+                  <div style="margin-top:0.5rem; white-space:pre-line; color:#451a03;">${escapeHTML(eq.rubric || "-")}</div>
+                </details>
+
+                <div style="max-width:220px;">
+                  <label style="font-size:0.82rem; font-weight:700;">Input Skor Essay (0 - ${eq.maxScore}):</label>
+                  <input type="number" class="form-control essay-score-input" data-qid="${eq.id}" min="0" max="${eq.maxScore}" step="0.5" value="${currentScore}" required />
+                </div>
+              </div>
+            `;
+          }).join("")}
+
+          <button type="submit" class="btn btn-turquoise">Simpan Nilai Essay &amp; Hitung Nilai Akhir</button>
+        </form>
+      `;
+    }
+
+    function saveEssayGrades(e, resultId) {
+      e.preventDefault();
+      const resIndex = appResults.findIndex(r => r.id === resultId);
+      if (resIndex === -1) return;
+
+      const inputs = document.querySelectorAll(".essay-score-input");
+      const updatedScores = {};
+      inputs.forEach(inp => {
+        const qid = inp.getAttribute("data-qid");
+        updatedScores[qid] = Number(inp.value) || 0;
+      });
+
+      appResults[resIndex].essayScores = updatedScores;
+      appResults[resIndex].essayGraded = true;
+      recalculateAllResults();
+      renderEssayGradingSelector();
+
+      const updated = appResults[resIndex];
+      showModal({
+        title: "Nilai Essay Berhasil Disimpan",
+        body: `Penilaian rubrik untuk <strong>${updated.nama}</strong> telah diperbarui.\n\n• Nilai PG (${appSettings.weightPG}%): <strong>${updated.nilaiPG}</strong>\n• Nilai Essay (${appSettings.weightEssay}%): <strong>${updated.nilaiEssay}</strong>\n• <strong>Nilai Akhir: ${updated.nilaiAkhir} (${getPredikat(updated.nilaiAkhir).label})</strong>`,
+        type: "default"
+      });
+    }
+
+    // Tab 2: Pengaturan Sistem
+    function populateSettingsForm() {
+      document.getElementById("cfg-school").value = appSettings.schoolName;
+      document.getElementById("cfg-teacher").value = appSettings.teacherName;
+      document.getElementById("cfg-subject").value = appSettings.subjectName;
+      document.getElementById("cfg-year").value = appSettings.academicYear;
+      document.getElementById("cfg-exam-date").value = appSettings.examDate || "01 Desember 2026";
+      document.getElementById("cfg-classes").value = appSettings.classes.join(", ");
+      document.getElementById("cfg-majors").value = appSettings.majors.join(", ");
+      document.getElementById("cfg-duration").value = appSettings.durationMinutes;
+      document.getElementById("cfg-kktp").value = appSettings.kktp;
+      document.getElementById("cfg-weight-pg").value = appSettings.weightPG;
+      document.getElementById("cfg-weight-essay").value = appSettings.weightEssay;
+      document.getElementById("cfg-shuffle").value = String(appSettings.shuffleQuestions);
+      document.getElementById("cfg-show-review").value = String(appSettings.showReviewToStudent);
+      document.getElementById("cfg-admin-pass").value = appSettings.adminPass;
+      document.getElementById("cfg-unlock-pin").value = appSettings.unlockPin || "2027";
+    }
+
+    function saveSystemSettings(e) {
+      e.preventDefault();
+      const wPG = Number(document.getElementById("cfg-weight-pg").value);
+      const wEs = Number(document.getElementById("cfg-weight-essay").value);
+
+      if (wPG + wEs !== 100) {
+        showModal({
+          title: "Validasi Bobot Nilai",
+          body: "Jumlah Bobot Pilihan Ganda dan Bobot Essay harus tepat <strong>100%</strong>.",
+          type: "danger"
+        });
+        return;
+      }
+
+      appSettings.schoolName = document.getElementById("cfg-school").value.trim();
+      appSettings.teacherName = document.getElementById("cfg-teacher").value.trim();
+      appSettings.subjectName = document.getElementById("cfg-subject").value.trim();
+      appSettings.academicYear = document.getElementById("cfg-year").value.trim();
+      appSettings.examDate = document.getElementById("cfg-exam-date").value.trim();
+      appSettings.classes = document.getElementById("cfg-classes").value.split(",").map(s => s.trim()).filter(Boolean);
+      appSettings.majors = document.getElementById("cfg-majors").value.split(",").map(s => s.trim()).filter(Boolean);
+      appSettings.durationMinutes = Number(document.getElementById("cfg-duration").value) || 120;
+      appSettings.kktp = Number(document.getElementById("cfg-kktp").value) || 70;
+      appSettings.weightPG = wPG;
+      appSettings.weightEssay = wEs;
+      appSettings.shuffleQuestions = document.getElementById("cfg-shuffle").value === "true";
+      appSettings.showReviewToStudent = document.getElementById("cfg-show-review").value === "true";
+      appSettings.adminPass = document.getElementById("cfg-admin-pass").value.trim();
+      appSettings.unlockPin = document.getElementById("cfg-unlock-pin").value.trim();
+
+      saveSettingsToStorage();
+      recalculateAllResults();
+      applySettingsToUI();
+      populateRegistrationOptions();
+
+      showModal({
+        title: "Pengaturan Disimpan",
+        body: "Seluruh pengaturan ujian, KKTP, bobot nilai, dan PIN pengawas telah diperbarui.",
+        type: "default"
+      });
+    }
+
+    // Tab 3: Manajemen Bank Soal
+    function renderAdminBankSoal() {
+      document.getElementById("bank-total-badge").textContent = appQuestions.length;
+      const thead = document.querySelector("#tab-banksoal thead tr");
+      if (thead) {
+        thead.innerHTML = `
+          <th>No</th>
+          <th>Bentuk</th>
+          <th>TP &amp; Level</th>
+          <th>Pertanyaan</th>
+          <th>Kunci / Skor</th>
+          <th>Aksi</th>
+        `;
+      }
+
+      const letters = ["A", "B", "C", "D", "E"];
+      document.getElementById("tbody-bank-soal").innerHTML = appQuestions.map((q, idx) => `
+        <tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td><span class="badge ${q.type === "pg" ? "badge-navy" : "badge-gold"}">${q.type === "pg" ? "PG" : "Essay"}</span></td>
+          <td><strong>${escapeHTML(q.tp)}</strong><br><small style="color:var(--text-muted);">${escapeHTML(q.level)}</small></td>
+          <td style="max-width:420px;">${escapeHTML(q.question.slice(0, 120))}${q.question.length > 120 ? "..." : ""}</td>
+          <td>${q.type === "pg" ? `<span class="badge badge-success">Kunci: ${letters[q.answer]}</span>` : `<span class="badge badge-turquoise">Maks: ${q.maxScore}</span>`}</td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="openQuestionModal('${q.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteQuestion('${q.id}')">Hapus</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function toggleQeFields() {
+      const type = document.getElementById("qe-type").value;
+      document.getElementById("qe-pg-fields").style.display = type === "pg" ? "block" : "none";
+      document.getElementById("qe-essay-fields").style.display = type === "essay" ? "block" : "none";
+    }
+
+    function openQuestionModal(qid) {
+      const modal = document.getElementById("question-editor-modal");
+      if (qid) {
+        const q = appQuestions.find(item => item.id === qid);
+        if (!q) return;
+        document.getElementById("qe-modal-title").textContent = `Edit Soal (${q.id})`;
+        document.getElementById("qe-id").value = q.id;
+        document.getElementById("qe-type").value = q.type;
+        document.getElementById("qe-tp").value = q.tp;
+        document.getElementById("qe-level").value = q.level;
+        document.getElementById("qe-context").value = q.context || "";
+        document.getElementById("qe-question").value = q.question;
+
+        if (q.type === "pg") {
+          for (let i = 0; i < 5; i++) {
+            document.getElementById(`qe-opt-${i}`).value = (q.options && q.options[i]) || "";
+          }
+          document.getElementById("qe-answer").value = String(q.answer || 0);
+        } else {
+          document.getElementById("qe-maxscore").value = q.maxScore || 20;
+          document.getElementById("qe-rubric").value = q.rubric || "";
+        }
+      } else {
+        document.getElementById("qe-modal-title").textContent = "Tambah Soal Baru";
+        document.getElementById("qe-id").value = "";
+        document.getElementById("qe-type").value = "pg";
+        document.getElementById("qe-tp").value = "TP 1";
+        document.getElementById("qe-level").value = "Level 1 (Pengetahuan/Pemahaman)";
+        document.getElementById("qe-context").value = "NKPI / ABPAL";
+        document.getElementById("qe-question").value = "";
+        for (let i = 0; i < 5; i++) document.getElementById(`qe-opt-${i}`).value = "";
+        document.getElementById("qe-answer").value = "0";
+        document.getElementById("qe-maxscore").value = 20;
+        document.getElementById("qe-rubric").value = "";
+      }
+      toggleQeFields();
+      modal.classList.add("open");
+    }
+
+    function closeQuestionModal() {
+      document.getElementById("question-editor-modal").classList.remove("open");
+    }
+
+    function saveQuestionForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("qe-id").value;
+      const type = document.getElementById("qe-type").value;
+      const tp = document.getElementById("qe-tp").value;
+      const level = document.getElementById("qe-level").value;
+      const context = document.getElementById("qe-context").value.trim();
+      const question = document.getElementById("qe-question").value.trim();
+
+      const payload = {
+        id: id || ("Q_" + Date.now()),
+        type,
+        tp,
+        level,
+        context,
+        indicator: question.slice(0, 90),
+        question
+      };
+
+      if (type === "pg") {
+        payload.options = [0, 1, 2, 3, 4].map(i => document.getElementById(`qe-opt-${i}`).value.trim());
+        payload.answer = Number(document.getElementById("qe-answer").value);
+      } else {
+        payload.maxScore = Number(document.getElementById("qe-maxscore").value) || 20;
+        payload.rubric = document.getElementById("qe-rubric").value.trim();
+      }
+
+      if (id) {
+        const idx = appQuestions.findIndex(item => item.id === id);
+        if (idx !== -1) appQuestions[idx] = payload;
+      } else {
+        appQuestions.push(payload);
+      }
+
+      saveQuestionsToStorage();
+      recalculateAllResults();
+      applySettingsToUI();
+      renderAdminBankSoal();
+      closeQuestionModal();
+    }
+
+    function deleteQuestion(qid) {
+      showModal({
+        title: "Hapus Butir Soal",
+        body: "Apakah Anda yakin ingin menghapus butir soal ini dari bank soal?",
+        type: "danger",
+        confirmText: "Hapus Soal",
+        cancelText: "Batal",
+        onConfirm: () => {
+          appQuestions = appQuestions.filter(q => q.id !== qid);
+          saveQuestionsToStorage();
+          recalculateAllResults();
+          applySettingsToUI();
+          renderAdminBankSoal();
+        }
+      });
+    }
+
+    // Tab 4: Manajemen Peserta & Reset
+    function renderAdminPesertaTable() {
+      const tbody = document.getElementById("tbody-admin-peserta");
+      if (appResults.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:1rem;">Belum ada data peserta ujian.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appResults.map(r => `
+        <tr>
+          <td><strong>${escapeHTML(r.nomor)}</strong></td>
+          <td>${escapeHTML(r.nama)}</td>
+          <td>${escapeHTML(r.kelas)} (${escapeHTML(r.nisn || "-")})</td>
+          <td>${r.essayGraded ? '<span class="badge badge-success">Selesai Dinilai</span>' : '<span class="badge badge-gold">Essay Belum Dinilai</span>'}</td>
+          <td><strong>${r.nilaiAkhir}</strong></td>
+          <td>
+            <button class="btn btn-danger btn-sm" onclick="deleteSingleResult('${r.id}')">Reset / Hapus</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function deleteSingleResult(id) {
+      showModal({
+        title: "Reset Hasil Peserta",
+        body: "Menghapus data ini akan mengizinkan nomor peserta tersebut mengikuti ujian kembali. Lanjutkan?",
+        type: "danger",
+        confirmText: "Ya, Reset Peserta",
+        cancelText: "Batal",
+        onConfirm: () => {
+          appResults = appResults.filter(r => r.id !== id);
+          saveResultsToStorage();
+          renderAdminPesertaTable();
+          renderEssayGradingSelector();
+        }
+      });
+    }
+
+    function confirmResetAllData() {
+      showModal({
+        title: "Reset Seluruh Data Ujian",
+        body: "PERINGATAN: Semua data hasil peserta ujian dan sesi aktif akan dihapus permanen. Bank soal dan pengaturan tetap dipertahankan. Yakin melanjutkan?",
+        type: "danger",
+        confirmText: "Hapus Semua Hasil",
+        cancelText: "Batal",
+        onConfirm: () => {
+          appResults = [];
+          activeExam = null;
+          saveResultsToStorage();
+          saveActiveExamToStorage();
+          renderAdminPesertaTable();
+          renderEssayGradingSelector();
+        }
+      });
+    }
+
+    // Tab 5: Backup & Restore JSON
+    function exportBackupJSON() {
+      const backup = {
+        exportedAt: new Date().toISOString(),
+        settings: appSettings,
+        questions: appQuestions,
+        results: appResults
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Backup_SAS_Prakarya_WaliwaLaimu_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (parsed.settings) appSettings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          if (Array.isArray(parsed.questions)) appQuestions = parsed.questions;
+          if (Array.isArray(parsed.results)) appResults = parsed.results;
+
+          saveSettingsToStorage();
+          saveQuestionsToStorage();
+          saveResultsToStorage();
+          applySettingsToUI();
+          renderAdminView();
+
+          showModal({
+            title: "Pemulihan Data Berhasil",
+            body: `Data berhasil dipulihkan (${appQuestions.length} soal dan ${appResults.length} hasil peserta).`,
+            type: "default"
+          });
+        } catch (err) {
+          showModal({
+            title: "File Backup Tidak Valid",
+            body: "Gagal membaca file JSON backup. Pastikan file yang dipilih benar.",
+            type: "danger"
+          });
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    /* ==========================================================================
+       11. MODAL DIALOG UNIVERSAL
+       ========================================================================== */
+    function showModal({ title, body, type = "default", confirmText = "Tutup", cancelText = null, onConfirm = null }) {
+      const backdrop = document.getElementById("universal-modal");
+      const box = document.getElementById("universal-modal-box");
+      const actions = document.getElementById("universal-modal-actions");
+
+      box.className = "modal-box " + (type !== "default" ? type : "");
+      document.getElementById("universal-modal-title").textContent = title;
+      document.getElementById("universal-modal-body").innerHTML = body;
+      actions.innerHTML = "";
+
+      if (cancelText) {
+        const btnCancel = document.createElement("button");
+        btnCancel.type = "button";
+        btnCancel.className = "btn btn-outline";
+        btnCancel.textContent = cancelText;
+        btnCancel.onclick = () => backdrop.classList.remove("open");
+        actions.appendChild(btnCancel);
+      }
+
+      const btnOk = document.createElement("button");
+      btnOk.type = "button";
+      btnOk.className = "btn " + (type === "danger" ? "btn-danger" : type === "gold" ? "btn-gold" : "btn-primary");
+      btnOk.textContent = confirmText;
+      btnOk.onclick = () => {
+        backdrop.classList.remove("open");
+        if (typeof onConfirm === "function") onConfirm();
+      };
+      actions.appendChild(btnOk);
+
+      backdrop.classList.add("open");
+    }
+
+    // Jalankan inisialisasi saat halaman siap
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
